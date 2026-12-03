@@ -598,6 +598,68 @@ h1,h2,h3{color:var(--ink)}
 .resil .rrow{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:13.5px}
 .resil .rrow .rn{display:flex;align-items:center;gap:5px;font-weight:700;color:#0f3a40}.resil .rrow .rn svg{width:18px;height:18px;box-sizing:border-box;padding:2px;background:#0f3a40;border-radius:5px;flex:none}
 .resil .rrow .rv{font-weight:800;text-align:right;font-size:13px}
+
+/* ===== UX 정돈 v4: 흐름 · 엄지 영역 · 읽기 쉬운 상태 표시 ===== */
+/* 공통: 아래 고정 행동 바 (주요 버튼이 늘 손 닿는 곳에) */
+.stickbar{position:sticky;bottom:0;z-index:5;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(241,236,225,0) 0%,#f1ece1 16px);display:flex;flex-direction:column;gap:6px}
+.stickbar .startnote{margin:0}
+.result .maprow.stickbar,.medalwrap .maprow.stickbar{flex-direction:row;flex-wrap:nowrap}
+.maprow .btn,.btn{white-space:nowrap}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.small{min-height:40px}
+/* 첫 화면 */
+.setup{gap:16px;padding-bottom:0}
+.howto{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.howto li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.howto li b{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.howto li span{font-size:11.5px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.howto li em{display:block;font-style:normal;font-weight:800;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:16px}
+.cardh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--deep)}
+.cardh span{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex:none}
+.cardh small{font-weight:500;font-size:12px;color:var(--muted);margin-left:auto}
+.card .preview{background:#fff}
+.field{gap:8px}
+.subrow{display:flex;justify-content:center;gap:8px}
+.subrow .btn{flex:0 1 auto;font-family:var(--body);font-size:13.5px}
+#scrSetup .foot{padding-bottom:16px}
+/* 지도 */
+.btn.go{margin-top:2px}
+.tilehead{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px -4px}
+.tilehead b{font-size:16px;color:var(--deep)}
+.tilehead span{font-size:12.5px;color:var(--muted)}
+.tile .tgo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 12px 0;padding:0;background:none;color:#d8e8e5;font-size:12.5px;font-weight:600;text-align:left}
+.tile .tgo .tst{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .tgo .tar{flex:none;background:var(--cream);color:var(--deep);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800}
+.tile.cleared .tgo .tst{color:#9ff0c8}
+.tile.locked .tgo{color:#c9cfd0}.tile.locked .tgo .tar{background:rgba(255,255,255,.14);color:#fff}
+.tile:hover .tgo .tar,.tile:focus-visible .tgo .tar{background:#fff}
+.tiles .tile:last-child:nth-child(odd){grid-column:1 / -1}
+.tiles .tile:last-child:nth-child(odd) .thumb{height:clamp(110px,26vw,150px)}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles .tile:last-child:nth-child(odd){grid-column:span 2}}
+/* 브리핑: 투입 버튼은 늘 보이게 */
+.briefsheet .bgo{position:sticky;bottom:-20px;margin:0 -18px -20px;padding:12px 18px 18px;background:linear-gradient(180deg,rgba(251,248,241,0),#fbf8f1 30%)}
+.briefsheet .bgo .btn{width:100%}
+.briefsheet .bbox{overflow:clip}
+.briefsheet .btag svg{width:19px;height:19px;flex:none;background:#0f3a40;border-radius:50%;padding:2px;box-sizing:border-box}
+/* 대화 화면 */
+.alertbar{display:none}
+@media (min-width:700px) and (min-aspect-ratio:1/1){.alertbar{display:flex}#scrPlay .alertbar{margin:12px 12px 0 116px;justify-self:start;max-width:calc(100% - 128px)}}
+.dock .next{display:none;width:100%;height:56px;font-size:20px}
+.dock.review>*:not(.next){display:none!important}
+.dock.review .next{display:flex}
+.dock.review{padding-block:12px}
+.turnsep{background:var(--cream)}
+.fb .grade{flex-wrap:wrap}
+/* 결과 */
+.tally{display:flex;justify-content:center;gap:6px}
+.tally span{font-size:13px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.tally b{font-size:15px;margin-left:2px}
+.tally .g b{color:var(--ok)}.tally .m b{color:var(--warn)}.tally .b b{color:var(--bad)}
+.sumlist li{align-items:center}
+.sumlist li span:first-child{width:auto;min-width:68px;white-space:nowrap;font-size:13px;font-family:var(--body);font-weight:800;text-align:center;padding:3px 0;border-radius:999px;background:var(--panel2)}
+.result{padding-bottom:0}
+.result .endmark{padding-bottom:16px}
 </style>
 
 <div class="app" id="app">
@@ -610,8 +672,14 @@ h1,h2,h3{color:var(--ink)}
     <div class="resumecard" id="resumeCard" hidden></div>
     <div class="logo">
       <h1 class="sr">재난소통 영웅 훈련소</h1>
-      <p class="muted" style="margin:0">재난 현장에서 피해자·시민과 다섯 번, 취재 기자와 세 번 대화합니다. 상황에 맞는 말을 직접 입력하면 파워가 오르고, 부족한 답변은 파워를 깎습니다. 7개 재난 관문을 모두 통과하면 훈장을 받습니다.</p>
+      <ol class="howto" aria-label="훈련 방법">
+        <li><b>1</b><span><em>상황 브리핑</em>현장 상황과 수치 확인</span></li>
+        <li><b>2</b><span><em>대화 8번</em>시민 5번 · 기자 3번</span></li>
+        <li><b>3</b><span><em>파워 8 이상 통과</em>7관문 모두 넘으면 훈장</span></li>
+      </ol>
     </div>
+    <div class="card">
+    <div class="cardh"><span>1</span>대원 만들기</div>
     <div class="preview" id="preview"></div>
     <div class="field">
       <label for="inName">대원 이름</label>
@@ -625,15 +693,18 @@ h1,h2,h3{color:var(--ink)}
       <span class="lab">복장</span>
       <div class="costumes" id="segCostume"></div>
     </div>
+    </div>
+    <div class="card">
+    <div class="cardh"><span>2</span>인증하기 <small>없으면 '화재' 체험만</small></div>
     <div class="field">
-      <label for="inCode" id="codeLabel">인증번호 <span class="muted" style="font-weight:400">(7개 재난 전체 · 랭킹 · 이어하기)</span></label>
+      <label for="inCode" id="codeLabel">인증번호 <span class="muted" style="font-weight:400">7개 재난 전체 · 랭킹 · 이어하기</span></label>
       <div class="codeform"><input id="inCode" placeholder="KCL-XXXX-XXXX" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn ghost" id="btnLoad" type="button">불러오기</button></div>
-      <div class="formmsg" id="loadMsg" role="status">기관이나 개인으로 받은 인증번호를 넣으면 7개 재난 훈련이 모두 열립니다. 인증번호 없이 시작하면 '화재' 1종만 체험할 수 있어요.</div>
+      <div class="formmsg" id="loadMsg" role="status">기관이나 개인으로 받은 인증번호를 넣으면 7개 재난 훈련이 모두 열립니다.</div>
       <div id="spApply"></div>
     </div>
-    <div class="maprow"><button class="btn ghost" data-snd>배경음악</button><button class="btn ghost" data-rank>랭킹 보기</button></div>
-    <button class="btn" id="btnStart">훈련 시작</button>
-    <p class="startnote" id="startNote"></p>
+    </div>
+    <div class="stickbar"><button class="btn" id="btnStart">훈련 시작 <span aria-hidden="true">›</span></button><p class="startnote" id="startNote"></p></div>
+    <div class="subrow"><button class="btn ghost small" data-snd>배경음악</button><button class="btn ghost small" data-rank>랭킹 보기</button></div>
     <div class="foot">© 2026 KOREA CONTENTS LAB. All rights reserved.<button class="linkbtn" data-rights>저작권 정보</button><div class="rights" data-rightsbox hidden></div></div>
   </section>
 
@@ -656,8 +727,9 @@ h1,h2,h3{color:var(--ink)}
       </div>
       <p class="muted" id="resetMsg" style="text-align:center;font-size:12px;margin:0" hidden></p>
       <div class="trialbar" id="trialBar" hidden><b>체험 모드</b> 지금은 '화재' 1종만 열려 있어요. 인증번호를 받으면 7개 재난이 모두 열립니다. <button class="btn small" type="button" id="btnTrialApply">인증번호 받기</button></div>
+      <button class="btn go" id="btnRandom"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h17v12H2zM19 9h6l4 4v4h-10z"/><circle cx="8" cy="19" r="2.5" fill="currentColor"/><circle cx="24" cy="19" r="2.5" fill="currentColor"/><path d="M8 8v5M5.5 10.5h5" stroke-width="2.2"/></svg><span id="goLabel">현장으로 출동</span> <span aria-hidden="true">›</span></button>
+      <div class="tilehead"><b>현장 선택</b><span id="tileSum"></span></div>
       <div class="tiles" id="tiles"></div>
-      <button class="btn go" id="btnRandom"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h17v12H2zM19 9h6l4 4v4h-10z"/><circle cx="8" cy="19" r="2.5" fill="currentColor"/><circle cx="24" cy="19" r="2.5" fill="currentColor"/><path d="M8 8v5M5.5 10.5h5" stroke-width="2.2"/></svg>현장으로 출동 <span aria-hidden="true">›</span></button>
       <button class="rankbanner" id="rankBanner" data-rank></button>
       <p class="muted" style="margin:0;font-size:12px;text-align:center">문제은행 360문항(구조대상자 300 · 기자 60) · 현장마다 대상과 질문이 무작위로 바뀝니다.</p>
       <div class="foot"><span class="brand footbrand">KOREA CONTENTS LAB</span>© 2026 KOREA CONTENTS LAB. All rights reserved.<button class="linkbtn" data-rights>저작권 정보</button><div class="rights" data-rightsbox hidden></div></div>
@@ -697,6 +769,7 @@ h1,h2,h3{color:var(--ink)}
         <textarea id="inAns" placeholder="상대방에게 건넬 말을 입력하세요"></textarea>
         <button class="mic" id="btnMic" aria-label="음성으로 입력" title="음성으로 입력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       </div>
+      <button class="btn next" id="btnNext" type="button">다음 대화</button>
       <div class="dockbtns">
         <button class="btn send" id="btnSend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3-7.5z" fill="currentColor"/></svg>답변 전달</button>
         <button class="btn ghost hintbtn" id="btnHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>핵심 포인트 <span aria-hidden="true">›</span></button>
@@ -1536,12 +1609,15 @@ function renderMap(){
   $('mapProg').textContent=`관문 ${n}/7`;
   const lock=d=>!FULL()&&d!==FREE;
   $('trialBar').hidden=FULL();
-  $('tiles').innerHTML=ORDER.map(d=>{const c=P.cleared[d];return `<button class="tile ${c?'cleared':''} ${lock(d)?'locked':''}" data-d="${d}">${lock(d)?'<span class="lockbadge">🔒 인증 후</span>':(!FULL()?'<span class="lockbadge free">체험 가능</span>':'')}<div class="thumb">${PHOTO[d]?`<img src="${PHOTO[d]}" alt="">`:sceneSVG(d,'t'+d)}<span class="tname">${dicon(d)}${D[d].n}</span>${c?`<span class="chip done">통과 ${c}점</span>`:''}</div><span class="tgo">${lock(d)?'인증하면 열려요':c?'다시 훈련':'훈련 시작'} <span aria-hidden="true">›</span></span></button>`}).join('');
+  $('tiles').innerHTML=ORDER.map(d=>{const c=P.cleared[d];return `<button class="tile ${c?'cleared':''} ${lock(d)?'locked':''}" data-d="${d}">${lock(d)?'<span class="lockbadge">🔒 인증 후</span>':(!FULL()?'<span class="lockbadge free">체험 가능</span>':'')}<div class="thumb">${PHOTO[d]?`<img src="${PHOTO[d]}" alt="">`:sceneSVG(d,'t'+d)}<span class="tname">${dicon(d)}${D[d].n}</span>${c?`<span class="chip done">통과 ${c}점</span>`:''}</div><span class="tgo"><span class="tst">${lock(d)?'인증하면 열려요':c?`최고 ${c}점${P.res&&P.res[d]?` · 회복력 ${P.res[d].o}%`:''}`:'아직 도전 전'}</span><span class="tar">${lock(d)?'🔒':c?'다시 ›':'시작 ›'}</span></span></button>`}).join('');
+  const left=ORDER.filter(d=>!P.cleared[d]);
+  $('goLabel').textContent=!FULL()?'화재 현장 체험 출동':left.length?`다음 현장 · ${D[left[0]].n} 출동`:'아무 현장이나 다시 출동';
+  $('tileSum').textContent=`통과 ${n} · 남은 현장 ${7-n}`;
   $('resetMsg').hidden=true;
   renderBanner();
 }
 $('tiles').onclick=e=>{const t=e.target.closest('[data-d]');if(t)startStage(t.dataset.d);};
-$('btnRandom').onclick=()=>{if(!FULL()){startStage(FREE);return;}const left=ORDER.filter(d=>!P.cleared[d]);startStage(pick(left.length?left:ORDER));};
+$('btnRandom').onclick=()=>{if(!FULL()){startStage(FREE);return;}const left=ORDER.filter(d=>!P.cleared[d]);startStage(left.length?left[0]:pick(ORDER));};
 $('btnEdit').onclick=()=>{renderSetup();show('scrSetup');};
 $('mapMe').onclick=()=>{renderSetup();show('scrSetup');};
 $('btnMapMenu').onclick=()=>{const m=$('mapMenu');m.hidden=!m.hidden;$('btnMapMenu').setAttribute('aria-expanded',String(!m.hidden));};
@@ -1802,11 +1878,11 @@ function openBrief(again){
     <div class="bbody">
       <div class="bchips"><span>🕘 ${esc(BT('when'))}</span><span>📍 ${esc(BT('where'))}</span></div>
       <p class="bstory">${esc(BT('story'))}</p>
-      ${boardHTML()}
       <div class="bwho"><span class="bav">${npcAvatar(s.npc,'bad')}</span><div><div class="bname">만날 사람 · <b>${esc(s.npc.n)}</b> <small>${esc(s.npc.r)}</small></div><div class="bdesc">${esc(BT('who'))}</div><div class="bworry">걱정하는 일 <b>${esc(b.worry)}</b></div></div></div>
       <div class="bmis"><div class="bmt">오늘의 임무</div><ol>${b.mission.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>
-        <div class="bpress">구조대상자와 다섯 번 대화한 뒤, 취재 기자 질문 세 개가 이어집니다. 기자에게는 상황판 수치를 인용해 답하세요.</div></div>
-      <button class="btn" id="btnBriefGo" type="button">${again?'브리핑 닫기':'현장 투입'}</button>
+        <div class="bpress">구조대상자와 다섯 번 대화한 뒤, 취재 기자 질문 세 개가 이어집니다. 기자에게는 아래 상황판 수치를 인용해 답하세요.</div></div>
+      ${boardHTML()}
+      <div class="bgo"><button class="btn" id="btnBriefGo" type="button">${again?'브리핑 닫기':'현장 투입'} <span aria-hidden="true">›</span></button></div>
     </div></div>`;
   box.hidden=false;box.scrollTop=0;
   $('btnBriefGo').onclick=()=>{box.hidden=true;if(!again)askTurn();};
@@ -1860,7 +1936,7 @@ function startStage(d,sv){
   $('alertBar').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="#ff6b5b" stroke-width="2.2" stroke-linecap="round"/></svg><span>${esc(s.sit.split(/[.。]/)[0])}</span>`;
   $('log').innerHTML=`<div class="sit"><b>상황</b> ${esc(s.sit)}<br><b>대상</b> ${esc(s.npc.n)} · ${esc(s.npc.r)}${BRIEF[s.id]?`<br><span class="bstorymini">${esc(BT('story'))}</span><button class="linkbtn" type="button" id="btnBriefAgain">브리핑 다시 보기</button>`:''}</div>`;
   if($('btnBriefAgain'))$('btnBriefAgain').onclick=()=>openBrief(true);
-  $('inAns').value='';$('charCount').textContent='0자';$('hintBox').hidden=true;voiceMsg('');
+  $('inAns').value='';$('charCount').textContent='0자';$('hintBox').hidden=true;voiceMsg('');$('dock').classList.remove('review');
   show('scrPlay');updHud();
   if(d==='quake')setTimeout(()=>$('scene').classList.remove('shake'),2500);
   if(sv){replayLog();return;}
@@ -1881,9 +1957,7 @@ function replayLog(){
   if(G.answered){
     if(isPress()&&!G.pressOn)enterPress();
     const last=G.turn===G.t.length-1;
-    const nb=document.createElement('button');nb.className='btn';nb.style.alignSelf='stretch';nb.textContent=last?'훈련 결과 보기':'다음 대화';
-    nb.onclick=()=>{nb.remove();if(last)finish();else{G.turn++;G.answered=false;updHud();askTurn();}};
-    $('log').appendChild(nb);setDock(false);G.busy=false;scrollLog();
+    setDock(false);G.busy=false;showNext(last);scrollLog();
   } else askTurn();
 }
 const isPress=()=>!!(G.t[G.turn]&&G.t[G.turn].press);
@@ -1891,7 +1965,7 @@ const spk=()=>isPress()?G.rep:G.s.npc;
 const spkFor=pr=>pr?G.rep:G.s.npc;
 function updHud(){
   $('hudTurn').textContent=`대화 ${Math.min(G.turn+1,G.t.length)}/${G.t.length}`;
-  const dq=$('dockQ');if(dq)dq.textContent=isPress()?'기자 질문 · 📋 상황판 수치를 인용하세요':'어떤 말로 안내하시겠어요?';
+  const dq=$('dockQ');if(dq)dq.textContent=isPress()?'기자 질문 · 수치로 답하세요':'어떤 말로 안내하시겠어요?';
   $('hudPow').textContent=G.power+'/10';
   $('bars').innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<G.power?'on':''} ${G.power<PASS?'low':''} ${i===PASS-1?'pass':''}"></i>`).join('');
 }
@@ -1926,7 +2000,14 @@ function askTurn(){
   setDock(false);saveProgress();
   setTimeout(()=>{ty.remove();addNpc(tq[0]);setDock(true);$('hintBox').hidden=true;try{$('inAns').focus({preventScroll:true});}catch(e){}},650);
 }
-function setDock(on){if(!on)stopMic();$('btnMic').disabled=!on;$('inAns').disabled=!on;$('btnSend').disabled=!on;$('btnHint').disabled=!on;G.busy=!on;}
+/* 답변 뒤에는 입력창 자리에 '다음' 버튼 하나만 보여 줍니다 (엄지가 닿는 곳) */
+function showNext(last){
+  const d=$('dock'),nb=$('btnNext');d.classList.add('review');
+  nb.innerHTML=(last?'훈련 결과 보기':'다음 대화')+' <span aria-hidden="true">›</span>';
+  nb.onclick=()=>{d.classList.remove('review');if(last)finish();else{G.turn++;G.answered=false;updHud();askTurn();}};
+  setTimeout(()=>{try{nb.focus({preventScroll:true});}catch(e){}},60);
+}
+function setDock(on){if(on)$('dock').classList.remove('review');if(!on)stopMic();$('btnMic').disabled=!on;$('inAns').disabled=!on;$('btnSend').disabled=!on;$('btnHint').disabled=!on;G.busy=!on;}
 $('inAns').oninput=e=>$('charCount').textContent=e.target.value.length+'자';
 $('inAns').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}};
 $('btnSend').onclick=submit;
@@ -2033,9 +2114,7 @@ function submit(){
   fb.onclick=()=>{if(fb.classList.contains('past'))fb.classList.toggle('open');};
   setTimeout(()=>{$('log').appendChild(fb);paintText(fb.querySelector('.mcv'),modelOf(tq),{color:'#eef1f8'});addNpc(pick((tq.press?REACT_P:REACT)[r.g]),true);
     const last=G.turn===G.t.length-1;
-    const nb=document.createElement('button');nb.className='btn';nb.style.alignSelf='stretch';nb.textContent=last?'훈련 결과 보기':'다음 대화';
-    nb.onclick=()=>{nb.remove();if(last)finish();else{G.turn++;G.answered=false;updHud();askTurn();}};
-    $('log').appendChild(nb);scrollLog();},500);
+    showNext(last);scrollLog();},500);
 }
 
 /* ===================== 음성 입력 ===================== */
@@ -2492,7 +2571,7 @@ function resilSummary(toMedal){
     <div class="rtable">${rows.map(x=>{const v=x.r?x.r.o:0,tt=RTIER(v);return `<div class="rrow"><span class="rn">${dicon(x.d)}${D[x.d].n}</span><span class="rbt"><i style="width:${v}%;background:${x.r?tt[1]:'#cfd6d5'}"></i></span><span class="rv" style="color:${x.r?tt[1]:'#8a9391'}">${x.r?v+'%':'미훈련'}</span></div>`;}).join('')}</div>
     <div class="rwhy">적정 대응 한 번이 구조대상자 행동을 바꾸고, 피해 당사자 불안을 줄이고, 지역 소문을 막습니다. 회복력이 낮은 현장은 다시 훈련해 높여 보세요.</div>
    </div>
-   <div class="maprow">${toMedal?`<button class="btn" id="rsMedal">훈장 받으러 가기</button>`:''}<button class="btn ${toMedal?'ghost':''}" id="rsMap">현장 지도</button></div>`;
+   <div class="maprow stickbar">${toMedal?`<button class="btn" id="rsMedal">훈장 받으러 가기</button>`:''}<button class="btn ${toMedal?'ghost':''}" id="rsMap">현장 지도</button></div>`;
   show('scrResil');
   if($('rsMedal'))$('rsMedal').onclick=medal;
   $('rsMap').onclick=()=>{renderMap();show('scrMap');};
@@ -2513,11 +2592,11 @@ function finish(){
    <div class="big" style="color:${pass?'var(--ok)':'var(--bad)'}">${G.power}<span style="font-size:28px;color:var(--muted)">/10</span></div>
    <div class="verdict">${pass?'관문 통과!':'재훈련이 필요합니다'}</div>
    <p class="muted" style="margin:0">${pass?'상대가 당신의 안내로 안전하게 행동했습니다.':`통과 기준은 파워 ${PASS}점입니다. 핵심 포인트를 2개 이상 담아 다시 도전해 보세요. 다음엔 다른 대상이 나올 수 있습니다.`}</p>
-   <p style="margin:0;font-size:13px">적정 ${counts.good} · 미흡 ${counts.mid} · 부족 ${counts.bad}</p>
+   <div class="tally"><span class="g">적정 <b>${counts.good}</b></span><span class="m">미흡 <b>${counts.mid}</b></span><span class="b">부족 <b>${counts.bad}</b></span></div>
    ${resilHTML(R,G.rec,G.power)}
    <div id="resRank"></div>
    <ul class="sumlist">${G.rec.map((x,i)=>`<li><span style="color:${x.g==='good'?'var(--ok)':x.g==='mid'?'var(--warn)':'var(--bad)'}">${GL[x.g][0]}</span><span>${i+1}. ${x.press?'<b style="color:var(--signal)">[기자]</b> ':''}${esc(x.q)}</span></li>`).join('')}</ul>
-   <div class="maprow">${all&&pass?`<button class="btn" id="rMedal">훈장 받으러 가기</button>`:pass?`<button class="btn" id="rNext">다음 관문으로</button>`:`<button class="btn" id="rRetry">재훈련 받기</button>`}<button class="btn ghost" id="rMap">현장 지도</button></div><div class="endmark"><span class="brand">KOREA CONTENTS LAB</span><small>© 2026 KOREA CONTENTS LAB · 콘텐츠 고유번호 <span data-fp>확인 중</span></small></div>`;
+   <div class="maprow stickbar">${all&&pass?`<button class="btn" id="rMedal">훈장 받으러 가기</button>`:pass?`<button class="btn" id="rNext">다음 관문으로</button>`:`<button class="btn" id="rRetry">재훈련 받기</button>`}<button class="btn ghost" id="rMap">현장 지도</button></div><div class="endmark"><span class="brand">KOREA CONTENTS LAB</span><small>© 2026 KOREA CONTENTS LAB · 콘텐츠 고유번호 <span data-fp>확인 중</span></small></div>`;
   show('scrResult');fillFP();
   if(!FULL()&&d===FREE)setTimeout(()=>gate('trialEnd'),1100);
   resultRank(pass,counts.good);
@@ -2548,7 +2627,7 @@ function medal(){
      <p style="margin:0;font-size:11px">발급번호 KCL-${today.getFullYear()}-${Math.random().toString(36).slice(2,8).toUpperCase()}</p>
    </div>
    <div id="medalRank"></div>
-   <div class="maprow"><button class="btn" id="mAgain">새 대상으로 다시 훈련</button><button class="btn ghost" id="mMap">현장 지도</button></div><div class="endmark"><span class="brand">KOREA CONTENTS LAB</span><small>© 2026 KOREA CONTENTS LAB · 콘텐츠 고유번호 <span data-fp>확인 중</span></small></div>`;
+   <div class="maprow stickbar"><button class="btn" id="mAgain">다시 훈련하기</button><button class="btn ghost" id="mMap">현장 지도</button></div><div class="endmark"><span class="brand">KOREA CONTENTS LAB</span><small>© 2026 KOREA CONTENTS LAB · 콘텐츠 고유번호 <span data-fp>확인 중</span></small></div>`;
   show('scrMedal');fillFP();
   medalRank();
   $('mAgain').onclick=()=>{P.cleared={};save();renderMap();show('scrMap');};
