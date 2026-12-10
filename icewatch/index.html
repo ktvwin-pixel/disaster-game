@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>우리 동네 살얼음 수호대</title>
 <meta name="author" content="KOREA CONTENTS LAB">
-<meta name="claude:search" content="겨울철 살얼음과 빙판길 사고를 막는 시민 참여형 안전 게임 앱이에요. 첫 화면이 파란 상황 확인 구역과 주황 실전 게임 구역으로 나뉘어요. 동네 15곳의 위험 원리와 바로 할 일을 미션으로 익히고, 12시간 결빙 위험 예보, 119·112·110 신고 구분, 관련 법령 확인, 응급 사물 도감, 퀴즈, 무료 이용 신청과 코드 발급, 게임 뒤 실천 확인 질문, 택배·배달 기사용 결빙 대응 안내와 결빙 지점 기록을 담았어요. 수채화 그림과 종이 질감 바탕에 큰 글씨와 큰 버튼으로 휴대전화, 태블릿, PC에서 쓸 수 있어요. 겨울 안전 교육, 블랙아이스 예방 게임이라고도 불러요.">
+<meta name="claude:search" content="겨울철 살얼음과 빙판길 사고를 막는 시민 참여형 안전 게임 앱이에요. 첫 화면이 파란 상황 확인 구역과 주황 실전 게임 구역으로 나뉘어요. 동네 15곳의 위험 원리와 바로 할 일을 미션으로 익히고, 12시간 결빙 위험 예보, 119·112·110 신고 구분, 관련 법령 확인, 응급 사물 도감, 퀴즈, 이용 신청과 코드 발급, 관리자 입금 확인 뒤 코드 발급, 게임 뒤 실천 확인 질문, 택배·배달 기사용 결빙 대응 안내와 결빙 지점 기록을 담았어요. 수채화 그림과 종이 질감 바탕에 큰 글씨와 큰 버튼으로 휴대전화, 태블릿, PC에서 쓸 수 있어요. 겨울 안전 교육, 블랙아이스 예방 게임이라고도 불러요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE: 동네 반상회 안내문처럼 쉽고 다정하게, 신고는 짧고 단호하게
@@ -118,6 +118,13 @@ body.locked .nav{display:none}
 .gbadge{width:68px;height:68px;flex:none}
 .kcl{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fdba74;font:900 .7rem/1 system-ui,sans-serif;letter-spacing:.02em;border:2px solid #fdba74}
 .byline{display:flex;align-items:center;gap:10px;margin:-4px 0 12px;font-weight:800;font-size:.9rem;letter-spacing:.06em;color:var(--mut)}.byline b{color:var(--ink)}
+.admlink{margin-top:6px;font-size:.8rem;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.paysteps{padding-left:1.4em;margin:10px 0}.paysteps li{margin:8px 0;line-height:1.55}.paycard{border:3px solid var(--org)}
+.admbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.admst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.admst div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}.admst b{display:block;font-size:1.8rem}.admst span{font-size:.85rem;color:var(--mut)}
+.admi{border:3px solid var(--org)}.admi.on{box-shadow:0 0 0 4px #fed7aa}.admh{display:flex;align-items:center;gap:10px;justify-content:space-between}.admn{font-size:1.5rem;font-weight:900}
+.admg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;margin:10px 0;font-size:.98rem;word-break:break-all}.admg span{display:block;font-size:.8rem;color:var(--mut)}
+.admq{background:#fff7ed;border-radius:12px;padding:10px 12px;margin-top:6px}.admq p{margin:0 0 8px}
+.btn.ok{background:#15803d;color:#fff;border-color:#15803d}.btn.big{font-size:1.15rem;padding:14px 20px;flex:1 1 220px}.admd{margin:0;padding-left:1.2em}.admd li{margin:4px 0;word-break:break-all}
 .foot{margin:36px 0 0;padding:20px 0 6px;border-top:2px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.85rem;color:var(--mut)}.foot .fr{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1rem;letter-spacing:.08em;color:var(--ink)}
 .zone{border-radius:24px;padding:clamp(14px,3vw,24px);margin:20px 0;scroll-margin-top:130px}
 .zone.info{background:linear-gradient(180deg,rgba(56,189,248,.16),rgba(56,189,248,.05));border:2px solid rgba(2,132,199,.35)}
@@ -220,9 +227,14 @@ label.f{display:block;font-weight:700;margin:10px 0 4px}
 const API_URL='https://script.google.com/macros/s/AKfycbxbJ3TElVQmNWdhGT4Vm8D4zQtknCGgioAIJsBxq758eUbeWHlVUwyxlrqHYKFFF7waUQ/exec';          // Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
 const OP_CONTACT='';       // 개인정보 문의·삭제 요청 받을 연락처 (예: 이메일 주소)
 const RETAIN='수집한 날부터 1년'; // 개인정보 보유 기간
+const PAID_TS=Date.parse('2027-01-01T01:00:00+09:00'); // 이 시각부터 유료 (서버 설정이 우선)
 /* ===================================================== */
 const BYLINE='<div class="byline"><span class="kcl" aria-hidden="true">KCL</span><span>만든 곳 · <b>KOREA CONTENTS LAB</b></span></div>';
-const FOOT='<footer class="foot"><div class="fr"><span class="kcl" aria-hidden="true">KCL</span>KOREA CONTENTS LAB</div><div>우리 동네 살얼음 수호대 · 100m 안전 릴레이</div><div>© 2026 KOREA CONTENTS LAB. All rights reserved.</div></footer>';
+const FOOT='<footer class="foot"><div class="fr"><span class="kcl" aria-hidden="true">KCL</span>KOREA CONTENTS LAB</div><div>우리 동네 살얼음 수호대 · 100m 안전 릴레이</div><div>© 2026 KOREA CONTENTS LAB. All rights reserved.</div><a href="#admin" class="admlink">🔐 관리자</a></footer>';
+let CFG={paid:Date.now()>=PAID_TS,price:20000,bank:'하나은행 661-910505-07007',payMail:'2025koreacl@gmail.com',paidFrom:'2027년 1월 1일 01시',validDays:365};
+const payMailto=(nick,email,dep)=>'mailto:'+CFG.payMail+'?subject='+encodeURIComponent('[살얼음 수호대] 송금 확인 - '+(nick||''))+'&body='+encodeURIComponent('닉네임: '+(nick||'')+'\n신청 이메일: '+(email||'')+'\n입금자명: '+(dep||nick||'')+'\n입금 금액: '+won(CFG.price)+'\n입금 일시: \n');
+const paySteps=(nick,email,dep)=>'<ol class="paysteps"><li><b>닉네임과 이메일</b>을 적어 이용 신청을 해요.</li><li><b>'+esc(CFG.bank)+'</b>으로 <b>'+won(CFG.price)+'</b>(부가가치세 포함)을 입금해요.</li><li><b>'+esc(CFG.payMail)+'</b>으로 송금 확인 메일을 보내요. (닉네임, 신청 이메일, 입금자명, 입금 일시)'+(email?'<br><a class="btn" style="margin-top:8px" href="'+payMailto(nick,email,dep)+'">✉️ 송금 확인 메일 쓰기</a>':'')+'</li><li>관리자가 입금을 확인하면 신청한 이메일로 <b>이용 코드</b>를 보내 드려요.</li></ol>';
+const won=n=>Number(n).toLocaleString('ko-KR')+'원';
 const IMG=k=>'img/'+k+'.webp';
 const pic=(k,alt,c)=>'<img class="pic '+(c||'')+'" src="'+IMG(k)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">';
 const CH=[['10_01','초등학생 남자'],['10_02','초등학생 여자'],['10_03','청소년 남자'],['10_04','청소년 여자'],['10_05','20대 남성'],['10_06','20대 여성'],['10_07','30대 남성'],['10_08','30대 여성'],['10_09','40대 남성'],['10_10','40대 여성'],['10_11','50대 남성'],['10_12','50대 여성'],['10_13','60대 남성'],['10_14','60대 여성'],['10_15','70대 남성'],['10_16','70대 여성'],['10_17','80대 남성'],['10_18','80대 여성'],['85_11','택배 기사 남성'],['85_12','택배 기사 여성'],['85_13','배달 기사 남성'],['85_14','배달 기사 여성']];
@@ -347,10 +359,11 @@ let CK=null; // 실천 확인 진행 상태
 /* ---------- 서버 연결 ---------- */
 async function api(action,data){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
  try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({action:action},data)),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-const ERR={EMAIL:'이메일 주소를 다시 확인해 주세요.',REGION:'시·도를 고르고, 시·군·구와 읍·면·동을 모두 적어 주세요.',AGREE:'개인정보 수집·이용에 동의해야 신청할 수 있어요.',GUARDIAN:'만 14세 미만은 보호자 동의가 있어야 해요.',EXISTS:'이미 신청한 이메일이에요. "코드 재발급"에서 새 코드를 받으세요.',NOT_FOUND:'이메일과 읍·면·동이 신청 기록과 맞지 않아요. 신청할 때 쓴 그대로 적어 주세요.',WAIT:'방금 재발급했어요. 1분 뒤에 다시 해 주세요.',INVALID:'맞지 않는 코드예요. 재발급을 받았다면 가장 최근 코드를 넣어 주세요.',FORMAT:'코드는 ICE-XXXX-XXXX 모양이에요.',INPUT:'빈칸을 모두 채워 주세요.',BUSY:'신청이 몰려 있어요. 잠시 뒤 다시 해 주세요.',SERVER:'서버에 문제가 생겼어요. 잠시 뒤 다시 해 주세요.',NET:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'};
+const ERR={EMAIL:'이메일 주소를 다시 확인해 주세요.',REGION:'시·도를 고르고, 시·군·구와 읍·면·동을 모두 적어 주세요.',AGREE:'개인정보 수집·이용에 동의해야 신청할 수 있어요.',GUARDIAN:'만 14세 미만은 보호자 동의가 있어야 해요.',EXISTS:'이미 신청한 이메일이에요. "코드 재발급"에서 새 코드를 받으세요.',NOT_FOUND:'이메일과 읍·면·동이 신청 기록과 맞지 않아요. 신청할 때 쓴 그대로 적어 주세요.',WAIT:'방금 재발급했어요. 1분 뒤에 다시 해 주세요.',INVALID:'맞지 않는 코드예요. 재발급을 받았다면 가장 최근 코드를 넣어 주세요.',FORMAT:'코드는 ICE-XXXX-XXXX 모양이에요.',INPUT:'빈칸을 모두 채워 주세요.',BUSY:'신청이 몰려 있어요. 잠시 뒤 다시 해 주세요.',SERVER:'서버에 문제가 생겼어요. 잠시 뒤 다시 해 주세요.',NET:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',NICK:'닉네임을 적어 주세요.',DEPOSITOR:'입금자명을 적어 주세요.',PENDING:'아직 입금 확인을 기다리고 있어요. 확인되면 메일로 코드를 보내 드려요.',EXPIRED:'이용 기간(365일)이 끝난 코드예요. "이용 신청"에서 같은 이메일로 다시 신청해 주세요.',KEY:'관리자 비밀번호가 맞지 않아요.',NOKEY:'서버에 관리자 비밀번호가 아직 없어요. Apps Script에서 setupAdmin을 한 번 실행해 주세요.',LOCKED:'비밀번호를 여러 번 틀려서 15분 동안 막혔어요.',DONE:'이미 처리된 신청이에요.'};
 const locked=()=>!S.auth&&!(S.preview&&!API_URL);
 async function flush(){if(!API_URL||!S.auth)return;while(S.outbox.length){try{const it=S.outbox[0];const r=await api(it.t==='spot'?'spot':'report',Object.assign({code:S.auth.code},it));if(r.ok||r.err==='LEVEL'){S.outbox.shift();save()}else break}catch(e){break}}}
-async function reverify(){if(!API_URL||!S.auth)return;try{const r=await api('verify',{code:S.auth.code});if(r.ok){Object.assign(S.auth,{sido:r.sido,sigungu:r.sigungu,dong:r.dong});save();flush()}else if(r.err==='INVALID'||r.err==='FORMAT'){S.auth=null;save();G.tab='code';G.msg='코드가 바뀌었거나 더 이상 쓸 수 없어요. 가장 최근 코드를 넣어 주세요.';render()}}catch(e){}}
+async function reverify(){if(!API_URL||!S.auth)return;try{const r=await api('verify',{code:S.auth.code});if(r.ok){Object.assign(S.auth,{sido:r.sido,sigungu:r.sigungu,dong:r.dong});save();flush()}else if(r.err==='EXPIRED'){S.auth=null;save();G.tab='apply';G.msg=ERR.EXPIRED;render()}else if(r.err==='INVALID'||r.err==='FORMAT'){S.auth=null;save();G.tab='code';G.msg='코드가 바뀌었거나 더 이상 쓸 수 없어요. 가장 최근 코드를 넣어 주세요.';render()}}catch(e){}}
+async function loadCfg(){if(!API_URL)return;try{const r=await api('config',{});if(r.ok){const was=CFG.paid;CFG=Object.assign(CFG,r);if(locked()&&!G.busy&&(was!==CFG.paid||CFG.bank))render(true)}}catch(e){}}
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
 function award(k,n){if(S.aw[k])return false;S.aw[k]=1;S.sp+=n;save();hud();toast('⭐ +'+n+' SP 이웃 한 명을 더 지켰어요');return true}
@@ -431,27 +444,35 @@ function vGate(){const t=G.tab,tb=(k,l)=>'<button data-act="gt" data-v="'+k+'" a
   +'<div class="row" style="margin-top:12px"><button class="btn" data-act="copy">📋 코드 복사</button></div>'
   +'<p style="margin-top:12px">'+(s.mailed?'같은 코드를 <b>'+esc(s.email)+'</b>로도 보냈어요.':'코드를 꼭 적어 두거나 사진으로 찍어 두세요.')+(s.re?' 이전 코드는 이제 쓸 수 없어요.':'')+'</p>'
   +'<p class="mut small">📍 '+esc([s.sido,s.sigungu,s.dong].join(' '))+' 수호대원</p><button class="btn org wide" data-act="enter">🚀 이 코드로 시작하기</button></div>';}
- else if(t==='apply')body='<form class="card" id="fa" novalidate><h2 style="margin-top:0">무료 이용 신청</h2><p class="mut small" style="margin-top:-4px">신청하면 바로 이용 코드가 나와요. 돈은 들지 않아요.</p>'
-  +'<div class="consent" style="border-left:4px solid var(--ice);font-size:.95rem">ℹ️ 무료 이용 신청은 이용자의 코드 재발급과, 주거 환경과 살얼음 사고 예방 실천 행동의 연관성을 집계하기 위한 장치로 활용됩니다. 이름, 전화번호, 상세 주소는 받지 않으며, 이메일은 코드 안내와 재발급 확인에만 씁니다.</div>'
+ else if(G.pend){const s=G.pend;body='<div class="card" style="border:3px solid var(--org)"><h2 style="margin-top:0">📨 '+(s.again?'입금 확인을 기다리고 있어요':'이용 신청을 받았어요')+'</h2>'
+  +'<p style="font-size:1.05rem;margin-top:0">아래 2번과 3번을 마치면 코드가 나와요. 같은 안내를 <b>'+esc(s.email)+'</b>로도 보냈어요.</p>'
+  +paySteps(s.nick,s.email,s.dep)
+  +'<p class="mut small">이용 기간은 코드를 처음 쓴 때부터 '+CFG.validDays+'일이에요.</p>'
+  +'<button class="btn pri wide" data-act="gt" data-v="code">🔓 코드를 받았어요 · 들어가기</button></div>'}
+ else if(t==='apply')body='<form class="card" id="fa" novalidate><h2 style="margin-top:0">'+(CFG.paid?'이용 신청':'이용 신청 <span class="tag" style="background:var(--org);color:#fff;vertical-align:middle">2026년 12월 현재 시범운영 중</span>')+'</h2>'
+  +(CFG.paid?'<p class="mut small" style="margin-top:-4px">이용료 <b>'+won(CFG.price)+'</b>(부가가치세 포함) · 입금이 확인되면 메일로 이용 코드를 보내 드려요.</p>':'<p class="mut small" style="margin-top:-4px">2026년 12월 현재 시범운영 중이라 신청하면 바로 이용 코드가 나와요. '+esc(CFG.paidFrom)+'부터는 이용료 '+won(CFG.price)+'(부가가치세 포함)이 있어요.</p>')
+  +(G.msg?'<p class="err">'+esc(G.msg)+'</p>':'')
+  +'<div class="consent" style="border-left:4px solid var(--ice);font-size:.95rem">ℹ️ 이용 신청은 이용자의 코드 재발급과, 주거 환경과 살얼음 사고 예방 실천 행동의 연관성을 집계하기 위한 장치로 활용됩니다. 전화번호와 상세 주소는 받지 않으며, 이메일은 코드 안내와 재발급 확인에만 씁니다.'+(CFG.paid?' 닉네임과 입금자명은 입금 확인에만 씁니다.':'')+'</div>'
   +'<label class="f" for="ae">이메일 주소</label><input id="ae" class="inp" type="email" inputmode="email" autocomplete="email" placeholder="예) neighbor@example.com" required>'
   +'<label class="f" for="as">사는 곳 · 시·도</label><select id="as" class="inp"><option value="">골라 주세요</option>'+SIDO.map(x=>'<option>'+x+'</option>').join('')+'</select>'
   +'<div class="g2" style="gap:0 14px"><div><label class="f" for="ag">시·군·구</label><input id="ag" class="inp" autocomplete="address-level2" placeholder="예) 유성구"></div><div><label class="f" for="ad">읍·면·동</label><input id="ad" class="inp" placeholder="예) 봉명동"></div></div>'
+  +(CFG.paid?'<div class="g2" style="gap:0 14px"><div><label class="f" for="anick">닉네임 (필수)</label><input id="anick" class="inp" maxlength="20" placeholder="예) 봉명동지킴이"></div><div><label class="f" for="adp">입금자명 (닉네임과 다를 때만)</label><input id="adp" class="inp" maxlength="20" placeholder="예) 홍길동"></div></div>':'')
   +'<fieldset style="border:0;padding:0;margin:14px 0 0"><legend class="f" style="font-weight:700">나이</legend><label class="cbx"><input type="radio" name="age" value="o" checked> 만 14세 이상이에요</label><label class="cbx"><input type="radio" name="age" value="u"> 만 14세 미만이에요 (보호자가 함께 신청해요)</label></fieldset>'
-  +'<details class="consent"><summary>개인정보 수집·이용 안내 (눌러서 보기)</summary><ul style="padding-left:1.2em;margin:6px 0"><li><b>모으는 것:</b> 이메일 주소, 사는 곳(시·도, 시·군·구, 읍·면·동)</li><li><b>쓰는 곳:</b> 이용 코드 발급과 재발급 안내, 동네별 참여 현황 집계</li><li><b>보관 기간:</b> '+esc(RETAIN)+'. 그 전에 지워 달라고 하면 지워요.</li><li><b>거부할 권리:</b> 동의하지 않아도 돼요. 다만 그러면 이용 코드를 받을 수 없어요.</li>'+(OP_CONTACT?'<li><b>문의·삭제 요청:</b> '+esc(OP_CONTACT)+'</li>':'')+'<li>만 14세 미만 어린이는 법에 따라 보호자 동의가 있어야 해요. 이때는 보호자 이메일을 적어 주세요.</li></ul></details>'
+  +'<details class="consent"><summary>개인정보 수집·이용 안내 (눌러서 보기)</summary><ul style="padding-left:1.2em;margin:6px 0"><li><b>모으는 것:</b> 이메일 주소, 사는 곳(시·도, 시·군·구, 읍·면·동)'+(CFG.paid?', 닉네임, 입금자명':'')+'</li><li><b>쓰는 곳:</b> 이용 코드 발급과 재발급 안내, 동네별 참여 현황 집계'+(CFG.paid?', 입금 확인':'')+'</li><li><b>보관 기간:</b> '+esc(RETAIN)+'. 그 전에 지워 달라고 하면 지워요.</li><li><b>거부할 권리:</b> 동의하지 않아도 돼요. 다만 그러면 이용 코드를 받을 수 없어요.</li>'+(OP_CONTACT?'<li><b>문의·삭제 요청:</b> '+esc(OP_CONTACT)+'</li>':'')+'<li>만 14세 미만 어린이는 법에 따라 보호자 동의가 있어야 해요. 이때는 보호자 이메일을 적어 주세요.</li></ul></details>'
   +'<label class="cbx"><input id="ak" type="checkbox"> 위 개인정보 수집·이용에 동의해요 (필수)</label>'
   +'<label class="cbx" id="gwrap" hidden><input id="aq" type="checkbox"> 나는 이 어린이의 보호자이고, 보호자로서 동의해요. 이메일도 보호자 것을 적었어요 (필수)</label>'
-  +'<button class="btn org wide" style="margin-top:8px">✅ 신청하고 코드 받기</button><p class="err" role="alert"></p></form>';
+  +'<button class="btn org wide" style="margin-top:8px">'+(CFG.paid?'📨 신청하고 입금 안내 받기':'✅ 신청하고 코드 받기')+'</button><p class="err" role="alert"></p></form>';
  else if(t==='code')body='<form class="card" id="fc" novalidate><h2 style="margin-top:0">코드로 들어가기</h2><p class="mut small" style="margin-top:-4px">신청할 때 받은 코드를 넣어 주세요.</p>'
   +(G.msg?'<p class="err">'+esc(G.msg)+'</p>':'')
   +'<label class="f" for="cc">이용 코드</label><input id="cc" class="inp" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ICE-XXXX-XXXX" style="font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase">'
   +'<button class="btn pri wide" style="margin-top:12px">🔓 들어가기</button><p class="err" role="alert"></p>'
   +'<p class="small mut" style="margin-top:10px">코드를 잃어버렸나요? <button type="button" class="law" data-act="gt" data-v="re" style="border-style:solid">🔁 코드 재발급</button></p></form>';
- else body='<form class="card" id="fr" novalidate><h2 style="margin-top:0">코드 재발급</h2><p class="mut small" style="margin-top:-4px">신청할 때 쓴 이메일과 읍·면·동을 그대로 적으면 새 코드가 바로 나와요. 이전 코드는 그때부터 쓸 수 없어요.</p>'
+ else body='<form class="card" id="fr" novalidate><h2 style="margin-top:0">코드 재발급</h2><p class="mut small" style="margin-top:-4px">신청할 때 쓴 이메일과 읍·면·동을 그대로 적으면 새 코드가 바로 나와요. 이전 코드는 그때부터 쓸 수 없어요. 이용 기간(처음 쓴 때부터 365일) 안이면 무료이고, 새 코드도 남은 기간만 쓸 수 있어요.</p>'
   +'<label class="f" for="re">이메일 주소</label><input id="re" class="inp" type="email" inputmode="email" autocomplete="email" value="'+esc((G.pre||{}).email||'')+'">'
   +'<label class="f" for="rd">읍·면·동</label><input id="rd" class="inp" placeholder="예) 봉명동" value="'+esc((G.pre||{}).dong||'')+'">'
   +'<button class="btn pri wide" style="margin-top:12px">🔁 새 코드 받기</button><p class="err" role="alert"></p></form>';
  return'<div class="hero"><img src="'+IMG('00_01')+'" alt="눈 내린 아파트 앞길에서 이웃들이 함께 모래를 뿌리고 상자를 나르는 그림"></div>'
- +'<h1 style="margin-top:16px">우리 동네 살얼음 수호대<br><span style="color:var(--org)">100m 안전 릴레이</span></h1>'+BYLINE+'<p class="mut">이메일과 사는 동네만 적으면 무료로 바로 시작해요.</p>'
+ +'<h1 style="margin-top:16px">우리 동네 살얼음 수호대<br><span style="color:var(--org)">100m 안전 릴레이</span></h1>'+BYLINE+(CFG.paid?'<div class="card paycard"><h2 style="margin-top:0">💳 이 앱을 쓰시려면</h2><p class="mut" style="margin-top:-4px">1인 이용료 <b>'+won(CFG.price)+'</b>(부가가치세 포함) · 이용 기간은 코드를 처음 쓴 때부터 '+CFG.validDays+'일</p>'+paySteps()+'</div>':'<p class="mut"><b style="color:var(--org)">2026년 12월 현재 시범운영 중</b> · 이메일과 사는 동네만 적으면 바로 시작해요.</p><p class="small mut" style="margin-top:-6px">'+esc(CFG.paidFrom)+'부터는 이용료 '+won(CFG.price)+'(부가가치세 포함)을 입금하고 송금 확인 메일을 보내면 관리자가 코드를 보내 드리는 방식으로 바뀌어요.</p>')
  +(!API_URL?'<div class="card" style="border:2px dashed var(--org)"><b>지금은 미리보기예요.</b><p class="small" style="margin:4px 0 8px">운영자가 서버 주소를 아직 연결하지 않아 신청이 저장되지 않아요.</p><button class="btn" data-act="preview">👀 미리보기로 둘러보기</button></div>':'')
  +'<div class="tabs" role="group" aria-label="이용 방법">'+tb('apply','📝 이용 신청')+tb('code','🔓 코드로 들어가기')+tb('re','🔁 코드 재발급')+'</div>'+body
  +'<p class="small mut" style="margin-top:14px">급한 일이면 맨 위 119·112·110 버튼은 신청하지 않아도 바로 쓸 수 있어요.</p>';
@@ -463,18 +484,76 @@ async function gateSubmit(id){G.err='';G.msg='';
  const v=s=>(($(s)||{}).value||'').trim();
  let req,err='';
  if(id==='fa'){const u=document.querySelector('input[name=age]:checked').value==='u';
-  req={action:'apply',email:v('#ae'),sido:v('#as'),sigungu:v('#ag'),dong:v('#ad'),under14:u,agree:$('#ak').checked,guardian:u?$('#aq').checked:false};
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(req.email))err=ERR.EMAIL;else if(!req.sido||!req.sigungu||!req.dong)err=ERR.REGION;else if(!req.agree)err=ERR.AGREE;else if(u&&!req.guardian)err=ERR.GUARDIAN;}
+  req={action:'apply',email:v('#ae'),sido:v('#as'),sigungu:v('#ag'),dong:v('#ad'),nick:v('#anick'),depositor:v('#adp'),under14:u,agree:$('#ak').checked,guardian:u?$('#aq').checked:false};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(req.email))err=ERR.EMAIL;else if(!req.sido||!req.sigungu||!req.dong)err=ERR.REGION;else if(!req.agree)err=ERR.AGREE;else if(u&&!req.guardian)err=ERR.GUARDIAN;else if(CFG.paid&&!req.nick)err=ERR.NICK;}
  else if(id==='fr'){req={action:'reissue',email:v('#re'),dong:v('#rd')};if(!req.email||!req.dong)err=ERR.INPUT}
  else{const c=v('#cc').toUpperCase().replace(/\s/g,'');req={action:'verify',code:c};if(!/^ICE-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c))err=ERR.FORMAT}
  if(!err&&!API_URL)err='지금은 미리보기라 서버에 저장할 수 없어요. 위 "미리보기로 둘러보기"를 눌러 주세요.';
  if(err){gSet(id,false,err);return}
  G.busy=true;gSet(id,true,'');
  try{const r=await api(req.action,req);G.busy=false;
-  if(!r.ok){if(r.err==='EXISTS'){G.tab='re';G.pre={email:req.email,dong:req.dong};render(true);gSet('fr',false,ERR.EXISTS);return}gSet(id,false,ERR[r.err]||ERR.SERVER);return}
-  if(req.action==='verify'){S.auth={code:req.code,id:r.id,sido:r.sido,sigungu:r.sigungu,dong:r.dong};save();if(location.hash&&location.hash!=='#home')location.hash='home';else render();toast(r.dong+' 수호대원, 어서 오세요!');flush();return}
+  if(!r.ok){if(r.err==='NICK'){CFG.paid=true;loadCfg();render(true);gSet('fa',false,'지금부터 유료 운영이에요. '+ERR.NICK);return}if(r.err==='EXPIRED'){G.tab='apply';G.msg=ERR.EXPIRED;G.issued=null;render(true);return}if(r.err==='EXISTS'){G.tab='re';G.pre={email:req.email,dong:req.dong};render(true);gSet('fr',false,ERR.EXISTS);return}gSet(id,false,ERR[r.err]||ERR.SERVER);return}
+  if(r.pending){G.pend={email:req.email,nick:req.nick,dep:req.depositor||req.nick,again:r.again};CFG.paid=true;render();return}
+  if(req.action==='verify'){S.auth={code:req.code,id:r.id,sido:r.sido,sigungu:r.sigungu,dong:r.dong,exp:r.exp||''};save();if(location.hash&&location.hash!=='#home')location.hash='home';else render();toast(r.dong+' 수호대원, 어서 오세요!'+(r.exp?' (이용 기간 '+r.exp.slice(0,10)+'까지)':''));flush();return}
   G.issued={code:r.code,id:r.id,sido:r.sido,sigungu:r.sigungu,dong:r.dong,email:req.email,mailed:r.mailed,re:req.action==='reissue'};render();
  }catch(e){G.busy=false;gSet(id,false,ERR.NET)}}
+
+/* ---------- 관리자 모드 ---------- */
+let A={key:(()=>{try{return localStorage.getItem('icewatch.admin')||''}catch(e){return''}})(),d:null,busy:false,msg:'',ask:null,timer:null,last:null,sound:false,ac:null};
+function admStop(){if(A.timer){clearInterval(A.timer);A.timer=null}document.title=document.title.replace(/^\(\d+\) /,'')}
+function admStart(){if(!A.key||!API_URL)return;if(!A.d&&!A.busy)admLoad(false);if(!A.timer)A.timer=setInterval(()=>{if(!document.hidden)admLoad(true)},30000)}
+function beep(){try{const c=A.ac||(A.ac=new (window.AudioContext||window.webkitAudioContext)());[0,0.25,0.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0.25,c.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+t+0.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+0.2)})}catch(e){}}
+async function admLoad(silent){if(!A.key)return;A.busy=true;
+ try{const r=await api('admin_list',{key:A.key});A.busy=false;
+  if(!r.ok){if(['KEY','NOKEY','LOCKED'].includes(r.err)){A.d=null;A.msg=ERR[r.err];if(r.err==='KEY'){A.key='';try{localStorage.removeItem('icewatch.admin')}catch(e){}}}else A.msg=ERR[r.err]||ERR.SERVER;if(location.hash==='#admin')render(true);return}
+  const n=r.wait.length,prev=A.last;A.d=r;A.msg='';A.last=n;CFG.paid=r.paid;
+  if(prev!==null&&n>prev){try{navigator.vibrate&&navigator.vibrate([300,120,300,120,300])}catch(e){}if(A.sound)beep();toast('🔔 새 입금 확인 요청이 '+(n-prev)+'건 들어왔어요')}
+  document.title=(n?'('+n+') ':'')+document.title.replace(/^\(\d+\) /,'');
+  if(location.hash==='#admin'&&!(silent&&A.ask))render(true);
+ }catch(e){A.busy=false;if(!silent){A.msg=ERR.NET;if(location.hash==='#admin')render(true)}}}
+async function admLogin(){const k=(($('#akey')||{}).value||'').trim().toUpperCase();if(!k){A.msg='비밀번호를 넣어 주세요.';render(true);return}
+ A.key=k;A.msg='';const b=$('#fadm button');if(b){b.disabled=true;b.textContent='확인하는 중…'}
+ await admLoad(false);if(A.d){try{localStorage.setItem('icewatch.admin',k)}catch(e){}A.sound=true;beep();admStart();render(true);toast('관리자 모드로 들어왔어요 · 알림 소리 켜짐')}}
+async function admAct(t,v){const id=t.dataset.id;
+ switch(v){
+ case'reload':A.msg='';admLoad(false);toast('새로 불러오는 중…');break;
+ case'sound':A.sound=!A.sound;if(A.sound)beep();render(true);break;
+ case'logout':admStop();A={key:'',d:null,busy:false,msg:'',ask:null,timer:null,last:null,sound:false,ac:null};try{localStorage.removeItem('icewatch.admin')}catch(e){}render();break;
+ case'ask':A.ask={id:id,t:'issue'};render(true);break;
+ case'rej':A.ask={id:id,t:'reject'};render(true);break;
+ case'cancel':A.ask=null;render(true);break;
+ case'issue':case'reject':{t.disabled=true;t.textContent='처리하는 중…';
+  try{const r=await api(v==='issue'?'admin_issue':'admin_reject',{key:A.key,id:id,reason:(($('#rjw')||{}).value||'')});
+   if(r.ok)toast(v==='issue'?'✅ 코드 '+r.code+'를 '+r.email+'로 보냈어요':'반려하고 안내 메일을 보냈어요');else toast(ERR[r.err]||ERR.SERVER)}catch(e){toast(ERR.NET)}
+  A.ask=null;admLoad(false);break}
+ }}
+function vAdmin(){
+ const head='<h1 style="margin-top:8px">🔐 관리자 모드</h1>';
+ if(!API_URL)return head+'<div class="card">서버가 연결되지 않은 미리보기라 관리자 모드를 쓸 수 없어요.</div>';
+ if(!A.key||(!A.d&&A.msg&&!A.busy))return head+'<form class="card" id="fadm" novalidate><p style="margin-top:0">관리자 비밀번호를 넣어 주세요. 이 기기에 기억해 두어서 다음부터는 바로 열려요.</p>'
+  +(A.msg?'<p class="err">'+esc(A.msg)+'</p>':'')
+  +'<label class="f" for="akey">관리자 비밀번호</label><input id="akey" class="inp" type="password" autocomplete="current-password" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" style="font-size:1.2rem;letter-spacing:.06em">'
+  +'<button class="btn pri wide" style="margin-top:12px">🔓 관리자 모드 열기</button>'
+  +'<p class="small mut" style="margin-top:10px">비밀번호는 Apps Script에서 setupAdmin을 실행하면 관리자 메일로 와요.</p></form>'
+  +'<p><a href="#home" data-act="home">← 게임 첫 화면으로</a></p>';
+ if(!A.d)return head+'<div class="card">불러오는 중이에요…</div>';
+ const d=A.d,ti=(d.now||'').slice(11,16);
+ const item=o=>{const ask=A.ask&&A.ask.id===o.id?A.ask.t:'';
+  return'<div class="card admi'+(ask?' on':'')+'"><div class="admh"><span class="admn">'+esc(o.nick||o.dep||'(닉네임 없음)')+'</span><span class="tag '+(o.kind==='연장'?'lv1':'lv0')+'">'+esc(o.kind)+'</span></div>'
+  +'<div class="admg"><div><span>입금자명</span><b>'+esc(o.dep||'-')+'</b></div><div><span>금액</span><b>'+won(o.fee||d.price)+'</b></div><div><span>신청 시각</span>'+esc(o.at)+'</div><div><span>이메일</span>'+esc(o.email)+'</div><div><span>사는 곳</span>'+esc(o.place)+'</div><div><span>신청번호</span>'+esc(o.id)+'</div></div>'
+  +(ask==='issue'?'<div class="admq"><p><b>입금을 확인하셨나요?</b> 누르면 바로 코드가 만들어져 '+esc(o.email)+'로 메일이 가요.</p><div class="row"><button class="btn ok big" data-act="adm" data-v="issue" data-id="'+esc(o.id)+'">✅ 네, 코드 발급</button><button class="btn" data-act="adm" data-v="cancel">취소</button></div></div>'
+   :ask==='reject'?'<div class="admq"><label class="f" for="rjw">반려 사유 (이용자에게 메일로 가요)</label><input id="rjw" class="inp" maxlength="100" placeholder="예) 입금이 확인되지 않았어요"><div class="row" style="margin-top:8px"><button class="btn" style="background:#b91c1c;color:#fff" data-act="adm" data-v="reject" data-id="'+esc(o.id)+'">반려하기</button><button class="btn" data-act="adm" data-v="cancel">취소</button></div></div>'
+   :'<div class="row"><button class="btn ok big" data-act="adm" data-v="ask" data-id="'+esc(o.id)+'">✅ 입금 확인 · 코드 발급</button><button class="btn" data-act="adm" data-v="rej" data-id="'+esc(o.id)+'">반려</button></div>')+'</div>'};
+ return head
+ +'<div class="admbar"><button class="btn" data-act="adm" data-v="reload">🔄 새로고침</button><button class="btn" data-act="adm" data-v="sound" aria-pressed="'+A.sound+'">'+(A.sound?'🔔 알림 소리 켜짐':'🔕 알림 소리 꺼짐')+'</button><a class="btn" href="https://mail.google.com/mail/u/0/#search/'+encodeURIComponent('송금 확인')+'" target="_blank" rel="noopener">📬 송금 확인 메일 보기</a><button class="btn" data-act="adm" data-v="logout">로그아웃</button></div>'
+ +'<p class="small mut">30초마다 새 신청을 확인해요 · 마지막 확인 '+esc(ti)+' · '+(d.paid?'유료 운영 중 ('+won(d.price)+')':'시범운영(무료) · '+esc(d.paidFrom)+'부터 유료')+(A.msg?' · <span class="err">'+esc(A.msg)+'</span>':'')+'</p>'
+ +'<div class="admst"><div><b>'+d.wait.length+'</b><span>입금 대기</span></div><div><b>'+d.use+'</b><span>이용 중</span></div><div><b>'+d.total+'</b><span>전체 신청</span></div></div>'
+ +'<h2>⏳ 입금 확인을 기다리는 신청 '+d.wait.length+'건</h2>'
+ +(d.wait.length?d.wait.map(item).join(''):'<div class="card mut">기다리는 신청이 없어요. 새 신청이 오면 관리자 메일로 알림이 가고, 이 화면을 열어 두면 진동'+(A.sound?'과 소리':'')+'로 알려 드려요.</div>')
+ +'<h2>✅ 최근 발급</h2>'+(d.done.length?'<div class="card"><ul class="admd">'+d.done.map(o=>'<li><b>'+esc(o.nick||o.dep||o.id)+'</b> · '+esc(o.email)+' · '+esc(o.paidAt)+'</li>').join('')+'</ul></div>':'<div class="card mut">아직 입금 확인으로 발급한 코드가 없어요.</div>')
+ +'<p><a href="#home" data-act="home">← 게임 첫 화면으로</a></p>';
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#admin'&&A.key)admLoad(true)});
 
 /* ---------- 실천 확인 ---------- */
 const CTXN={place:'장소 미션',finder:'바로 찾기',quiz:'퀴즈 완료',home:'첫 화면'};
@@ -717,16 +796,18 @@ async function keyTest(){const k=$('#apikey').value.trim(),o=$('#keyout');S.key=
 /* ---------- 라우팅 ---------- */
 function applyFs(){document.documentElement.dataset.fs=S.fs||0}
 function render(keep){const h=(location.hash||'#home').slice(1);let html;
- const lk=locked();document.body.classList.toggle('locked',lk);
- if(lk)html=vGate()+FOOT;else{if(/^place-\d+$/.test(h))html=vPlace(+h.slice(6));else html=(V[h]||V.home)();html=ribbon(h)+html+FOOT}
+ const adm=h==='admin';if(!adm)admStop();
+ const lk=!adm&&locked();document.body.classList.toggle('locked',lk||adm);
+ if(adm)html=vAdmin()+FOOT;else if(lk)html=vGate()+FOOT;else{if(/^place-\d+$/.test(h))html=vPlace(+h.slice(6));else html=(V[h]||V.home)();html=ribbon(h)+html+FOOT}
  const y=window.scrollY;$('#app').innerHTML=html;
  const cur=h.startsWith('place')?'places':(V[h]?h:'home');
  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.n===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(keep)window.scrollTo(0,y);else{window.scrollTo(0,0);$('#app').focus({preventScroll:true})}
- if(!lk&&W.st==='idle')locate();
+ if(!lk&&!adm&&W.st==='idle')locate();
+ if(adm)admStart();
  if(lk){const u=document.querySelectorAll('input[name=age]');u.forEach(r=>r.addEventListener('change',()=>{$('#gwrap').hidden=document.querySelector('input[name=age]:checked').value!=='u'}))}
 }
-document.addEventListener('submit',e=>{const f=e.target;if(['fa','fc','fr'].includes(f.id)){e.preventDefault();if(!G.busy)gateSubmit(f.id)}});
+document.addEventListener('submit',e=>{const f=e.target;if(['fa','fc','fr'].includes(f.id)){e.preventDefault();if(!G.busy)gateSubmit(f.id)}if(f.id==='fadm'){e.preventDefault();admLogin()}});
 window.addEventListener('hashchange',()=>{closeM();render()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#viewer').hidden)closeView();else if(!$('#modal').hidden)closeM()});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
@@ -747,7 +828,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'spcopy':try{navigator.clipboard.writeText(SP.last).then(()=>toast('신고 문구를 복사했어요'),()=>toast('문구를 길게 눌러 복사해 주세요'))}catch(er){toast('문구를 길게 눌러 복사해 주세요')}break;
  case'ext':e.preventDefault();openView(t.getAttribute('href'),t.dataset.t||'바깥 사이트');break;
  case'vclose':closeView();break;
- case'gt':G.tab=v;G.issued=null;G.msg='';render(true);break;
+ case'gt':G.tab=v;G.issued=null;G.pend=null;G.msg='';render(true);break;
  case'preview':S.preview=true;save();location.hash='home';render();break;
  case'enter':{const s2=G.issued;S.auth={code:s2.code,id:s2.id,sido:s2.sido,sigungu:s2.sigungu,dong:s2.dong};S.preview=false;G.issued=null;save();location.hash='home';render();toast(s2.dong+' 수호대원, 어서 오세요!');flush();break}
  case'copy':{const c=G.issued&&G.issued.code;try{navigator.clipboard.writeText(c).then(()=>toast('코드를 복사했어요'),()=>toast('길게 눌러서 복사해 주세요'))}catch(er){toast('길게 눌러서 복사해 주세요')}break}
@@ -758,6 +839,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'ckb':CK.step=1;drawCheck();break;
  case'ckl':finishCheck(false,+v);break;
  case'law':lawM(t.dataset.id);break;
+ case'adm':admAct(t,v);break;
  case'fs':S.fs=((S.fs||0)+1)%3;save();applyFs();toast(['글자 보통','글자 크게','글자 아주 크게'][S.fs]);break;
  case'fsset':S.fs=+v;save();applyFs();setM();break;
  case'settings':resetAsk=false;setM();break;
@@ -784,7 +866,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  case'sf':SF=v;render(true);break;
  case'ck':{const k=t.dataset.k;S.ck[k]=!S.ck[k];save();if(S.ck[k])award('ck'+k,5);render(true);break}
  }});
-applyFs();hud();render();reverify();
+applyFs();hud();render();reverify();loadCfg();
 }
 </script>
 </body>
