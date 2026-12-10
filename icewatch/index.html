@@ -378,7 +378,7 @@ function openView(url,title){const v=$('#viewer');$('#vt').textContent=title;$('
 function closeView(fromPop){const v=$('#viewer');if(v.hidden)return;clearTimeout(VT);v.hidden=true;const f=$('#vf');if(f)f.remove();document.body.style.overflow='';
  if(VW&&!fromPop){VW=false;try{history.back()}catch(e){}}else VW=false}
 window.addEventListener('popstate',()=>{if(!$('#viewer').hidden)closeView(true)});
-const callBtn=n=>'<a class="btn '+(n==='119'?'c119':n==='112'?'c112':'c110')+'" style="color:#fff;border:0" href="tel:'+n+'">'+(n==='119'?'🚨':n==='112'?'🚓':'📞')+' '+n+' 전화하기</a>';
+const callBtn=n=>'<a class="btn" style="color:#fff;border:0;background:'+(n==='119'?'#dc2626':n==='112'?'#1d4ed8':'#047857')+'" href="tel:'+n+'">'+(n==='119'?'🚨':n==='112'?'🚓':'📞')+' '+n+' 전화하기</a>';
 
 /* ---------- 날씨 ---------- */
 const FRZ=[56,57,66,67],SNW=[71,73,75,77,85,86];
