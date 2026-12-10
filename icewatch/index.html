@@ -369,7 +369,7 @@ const ext=(h,t,c,direct)=>'<a class="btn '+(c||'')+'" href="'+encodeURI(h)+'" ta
 let VW=false;
 let VT=0;
 function openView(url,title){const v=$('#viewer');$('#vt').textContent=title;$('#vnew').href=url;
- const nm=title.replace(/[🔎↗]/g,'').replace(/ 바로 보기$/,'').trim();
+ const nm=title.replace(/🔎|↗/gu,'').replace(/ 바로 보기$/,'').trim();
  $('#vlt').textContent='\u2026 '+nm+' 바로 보기';$('#vload').hidden=false;const sl=$('#vslow');sl.hidden=true;sl.href=url;
  clearTimeout(VT);VT=setTimeout(()=>{sl.hidden=false},7000);
  const old=$('#vf');if(old)old.remove();const f=document.createElement('iframe');f.id='vf';f.title=title;f.referrerPolicy='no-referrer';const law=/law\.go\.kr/.test(url);f.onload=()=>{clearTimeout(VT);if(law)$('#vlt').textContent='… '+nm+' 본문 바로 보기';VT=setTimeout(()=>{$('#vload').hidden=true},law?3800:500)};f.src=url;$('#vbody').appendChild(f);
