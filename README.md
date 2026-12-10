@@ -15,4 +15,7 @@
 
 **플레이:** https://ktvwin-pixel.github.io/disaster-game/
 
+**함께 있는 앱 · 우리 동네 살얼음 수호대 (겨울철 살얼음 예방 시민 참여 게임):** https://ktvwin-pixel.github.io/disaster-game/icewatch/  
+이용 신청 서버: `icewatch/server/Code.gs` (구글 시트 + Apps Script)
+
 © 2026 KOREA CONTENTS LAB. All rights reserved. 이용 조건은 [LICENSE](LICENSE)를 확인하세요.
