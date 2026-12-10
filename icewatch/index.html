@@ -366,7 +366,7 @@ function openView(url,title){const v=$('#viewer');$('#vt').textContent=title;$('
  const nm=/law\.go\.kr/.test(url)?'📜 국가법령정보센터 원문':title.replace(/[🔎↗]/g,'').trim();
  $('#vlt').textContent='\u2026 '+nm+' 바로 보기';$('#vload').hidden=false;const sl=$('#vslow');sl.hidden=true;sl.href=url;
  clearTimeout(VT);VT=setTimeout(()=>{sl.hidden=false},7000);
- const old=$('#vf');if(old)old.remove();const f=document.createElement('iframe');f.id='vf';f.title=title;f.referrerPolicy='no-referrer';f.onload=()=>{clearTimeout(VT);$('#vload').hidden=true};f.src=url;$('#vbody').appendChild(f);
+ const old=$('#vf');if(old)old.remove();const f=document.createElement('iframe');f.id='vf';f.title=title;f.referrerPolicy='no-referrer';const law=/law\.go\.kr/.test(url);f.onload=()=>{clearTimeout(VT);if(law)$('#vlt').textContent='… 📜 법조문 본문을 펼치는';VT=setTimeout(()=>{$('#vload').hidden=true},law?3800:500)};f.src=url;$('#vbody').appendChild(f);
  v.hidden=false;document.body.style.overflow='hidden';
  if(!VW){try{history.pushState({vw:1},'')}catch(e){}VW=true}setTimeout(()=>$('#vback').focus(),60)}
 function closeView(fromPop){const v=$('#viewer');if(v.hidden)return;clearTimeout(VT);v.hidden=true;const f=$('#vf');if(f)f.remove();document.body.style.overflow='';
