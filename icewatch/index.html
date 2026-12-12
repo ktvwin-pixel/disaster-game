@@ -449,8 +449,8 @@ function vGate(){const t=G.tab,tb=(k,l)=>'<button data-act="gt" data-v="'+k+'" a
   +paySteps(s.nick,s.email,s.dep)
   +'<p class="mut small">이용 기간은 코드를 처음 쓴 때부터 '+CFG.validDays+'일이에요.</p>'
   +'<button class="btn pri wide" data-act="gt" data-v="code">🔓 코드를 받았어요 · 들어가기</button></div>'}
- else if(t==='apply')body='<form class="card" id="fa" novalidate><h2 style="margin-top:0">'+(CFG.paid?'이용 신청':'이용 신청 <span class="tag" style="background:var(--org);color:#fff;vertical-align:middle">시범운영 · 2027년 말까지 무료</span>')+'</h2>'
-  +(CFG.paid?'<p class="mut small" style="margin-top:-4px">이용료 <b>'+won(CFG.price)+'</b>(부가가치세 포함) · 입금이 확인되면 메일로 이용 코드를 보내 드려요.</p>':'<p class="mut small" style="margin-top:-4px">2027년 12월 31일까지 시범운영 기간이라 무료이고, 신청하면 바로 이용 코드가 나와요. '+esc(CFG.paidFrom)+'부터는 이용료 '+won(CFG.price)+'(부가가치세 포함)이 있어요.</p>')
+ else if(t==='apply')body='<form class="card" id="fa" novalidate><h2 style="margin-top:0">'+(CFG.paid?'이용 신청':'이용 신청 <span class="tag" style="background:var(--org);color:#fff;vertical-align:middle">시범운영 · 2028년 12월 31일까지 무료</span>')+'</h2>'
+  +(CFG.paid?'<p class="mut small" style="margin-top:-4px">이용료 <b>'+won(CFG.price)+'</b>(부가가치세 포함) · 입금이 확인되면 메일로 이용 코드를 보내 드려요.</p>':'<p class="mut small" style="margin-top:-4px">2028년 12월 31일까지 무료입니다. 신청하면 이용 코드를 받을 수 있어요.</p>')
   +(G.msg?'<p class="err">'+esc(G.msg)+'</p>':'')
   +'<div class="consent" style="border-left:4px solid var(--ice);font-size:.95rem">ℹ️ 이용 신청은 이용자의 코드 재발급과, 주거 환경과 살얼음 사고 예방 실천 행동의 연관성을 집계하기 위한 장치로 활용됩니다. 전화번호와 상세 주소는 받지 않으며, 이메일은 코드 안내와 재발급 확인에만 씁니다.'+(CFG.paid?' 닉네임과 입금자명은 입금 확인에만 씁니다.':'')+'</div>'
   +'<label class="f" for="ae">이메일 주소</label><input id="ae" class="inp" type="email" inputmode="email" autocomplete="email" placeholder="예) neighbor@example.com" required>'
@@ -473,7 +473,7 @@ function vGate(){const t=G.tab,tb=(k,l)=>'<button data-act="gt" data-v="'+k+'" a
   +'<label class="f" for="rd">동 이름 또는 도로명 (신청 때 적은 그대로)</label><input id="rd" class="inp" placeholder="예) 봉명동 또는 대학로" value="'+esc((G.pre||{}).dong||'')+'">'
   +'<button class="btn pri wide" style="margin-top:12px">🔁 새 코드 받기</button><p class="err" role="alert"></p></form>';
  return'<div class="hero"><img src="'+IMG('00_01')+'" alt="눈 내린 아파트 앞길에서 이웃들이 함께 모래를 뿌리고 상자를 나르는 그림"></div>'
- +'<h1 style="margin-top:16px">우리 동네 살얼음 수호대<br><span style="color:var(--org)">100m 안전 릴레이</span></h1>'+BYLINE+(CFG.paid?'<div class="card paycard"><h2 style="margin-top:0">💳 이 앱을 쓰시려면</h2><p class="mut" style="margin-top:-4px">1인 이용료 <b>'+won(CFG.price)+'</b>(부가가치세 포함) · 이용 기간은 코드를 처음 쓴 때부터 '+CFG.validDays+'일</p>'+paySteps()+'</div>':'<p class="mut"><b style="color:var(--org)">시범운영 중 · 2027년 12월 31일까지 무료</b> · 이메일과 사는 동네만 적으면 바로 시작해요.</p><p class="small mut" style="margin-top:-6px">'+esc(CFG.paidFrom)+'부터는 이용료 '+won(CFG.price)+'(부가가치세 포함)을 입금하고 송금 확인 메일을 보내면 관리자가 코드를 보내 드리는 방식으로 바뀌어요.</p>')
+ +'<h1 style="margin-top:16px">우리 동네 살얼음 수호대<br><span style="color:var(--org)">100m 안전 릴레이</span></h1>'+BYLINE+(CFG.paid?'<div class="card paycard"><h2 style="margin-top:0">💳 이 앱을 쓰시려면</h2><p class="mut" style="margin-top:-4px">1인 이용료 <b>'+won(CFG.price)+'</b>(부가가치세 포함) · 이용 기간은 코드를 처음 쓴 때부터 '+CFG.validDays+'일</p>'+paySteps()+'</div>':'<p class="mut"><b style="color:var(--org)">시범운영 중 · 2028년 12월 31일까지 무료</b> · 이메일과 사는 동네만 적으면 바로 시작해요.</p>')
  +(!API_URL?'<div class="card" style="border:2px dashed var(--org)"><b>지금은 미리보기예요.</b><p class="small" style="margin:4px 0 8px">운영자가 서버 주소를 아직 연결하지 않아 신청이 저장되지 않아요.</p><button class="btn" data-act="preview">👀 미리보기로 둘러보기</button></div>':'')
  +'<div class="tabs" role="group" aria-label="이용 방법">'+tb('apply','📝 이용 신청')+tb('code','🔓 코드로 들어가기')+tb('re','🔁 코드 재발급')+'</div>'+body
  +'<p class="small mut" style="margin-top:14px">급한 일이면 맨 위 119·112·110 버튼은 신청하지 않아도 바로 쓸 수 있어요.</p>';
