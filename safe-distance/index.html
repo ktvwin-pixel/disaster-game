@@ -146,6 +146,7 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:90
       <span class="chip" id="h-vsw"><span class="hm2">이 거리 </span>안전 속도 <b class="num" id="h-vs">0</b>km/h</span>
     </div>
     <div class="msg" id="msg"></div>
+    <button class="quit" id="snd-warn" hidden style="position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:4;background:rgba(255,194,26,.95);color:#1a1300;font-weight:800;border:0">소리가 꺼져 있어요 · 눌러서 켜기</button>
     <div class="gauge" id="gauge"></div>
     <kcl-instrument-cluster id="cluster" role="group" aria-label="주행 계기판"></kcl-instrument-cluster>
     <div class="ctrl"><button class="quit" id="pause">일시정지</button><button class="quit" id="quit">그만하기</button><button class="quit" id="snd" aria-pressed="true">소리 켬</button><button class="quit" id="bgm" aria-pressed="true">음악 켬</button></div>
@@ -715,6 +716,16 @@ const SND={ac:null,on:true,bgm:true,
   if(crash){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=this.nb;f.type='lowpass';f.frequency.value=380;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);s.connect(f);f.connect(g);g.connect(this.master);s.start(t);s.stop(t+.55);this.tone(55,t,.4,'sine',.5);t+=.6}
   [[1046.5,.22],[1318.5,.22],[1568,.9]].forEach(([fr,d],i)=>{const tt=t+i*.2;this.tone(fr,tt,d+.5,'sine',.22);this.tone(fr*2,tt,d,'sine',.05)})}};
 try{const p=JSON.parse(localStorage.getItem('sg-snd')||'null');if(p){SND.on=!!p.on;SND.bgm=!!p.bgm}}catch(e){}
+// 휴대전화 소리 켜기: 첫 터치·클릭 때 오디오를 깨우고, 아이폰 무음 스위치에서도 소리가 나도록 '재생' 모드로 전환
+const SILENT_WAV='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function audioUnlock(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  SND.init();const ac=SND.ac;if(ac&&ac.state!=='running'){try{ac.resume()}catch(e){}}
+  if(ac&&!audioUnlock.buf){try{const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);audioUnlock.buf=1}catch(e){}}
+  if(!audioUnlock.el){try{const a=new Audio(SILENT_WAV);a.loop=true;a.setAttribute('playsinline','');a.play().then(()=>{audioUnlock.el=a}).catch(()=>{})}catch(e){}}}
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,audioUnlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.ac&&SND.ac.state!=='running'){try{SND.ac.resume()}catch(e){}}});
+setInterval(()=>{const el=$('snd-warn');if(!el)return;const bad=G&&!G.over&&SND.on&&SND.ac&&SND.ac.state!=='running';el.hidden=!bad},700);
+
 
 // ---------- 게임 ----------
 
