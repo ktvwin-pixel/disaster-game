@@ -1182,7 +1182,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyM'){SND.init();SND.toggle('bgm');
 addEventListener('keydown',e=>{if(e.code==='KeyP'&&G&&!G.over){G.paused=!G.paused;SND.pause(G.paused);$('pause').textContent=G.paused?'계속하기':'일시정지'}});
 // ── 체험 코드 발급 · 기록 저장 · 만족도 (공개 웹판: 구글 시트 Apps Script 서버로 전송) ──
 // 코드는 이메일로 계산(같은 이메일 = 같은 코드). 전송에 실패하면 이 기기에 모아 두었다가 다음에 다시 보냄
-const API_URL='';   // Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec). 비어 있으면 미리보기: 코드는 나오지만 저장 안 됨
+const API_URL='https://script.google.com/macros/s/AKfycbw-opQDRcrQRktYB-fgPKiJnJuCNlBVGKEq3_pmIuvskJdLajZbyfPUkXKfOus7h-hVyg/exec';   // Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec). 비어 있으면 미리보기: 코드는 나오지만 저장 안 됨
 const CONSENT='v1',B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 async function api(action,data){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
