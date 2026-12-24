@@ -16,9 +16,9 @@
 **플레이:** https://ktvwin-pixel.github.io/disaster-game/
 
 **함께 있는 앱 · 우리 동네 살얼음 수호대 (겨울철 살얼음 예방 시민 참여 게임):** https://ktvwin-pixel.github.io/disaster-game/icewatch/  
-이용 신청 서버: `icewatch/server/Code.gs` (구글 시트 + Apps Script)
+이용 신청 서버: `icewatch/server/Code.gs` (구글 시트 + Apps Script) · 2026-12-24부터 계속 무료
 
 **함께 있는 앱 · 안전거리 지키기 (운전석 시점 안전거리 체험 게임):** https://ktvwin-pixel.github.io/disaster-game/safe-distance/  
-체험 기록 서버: `safe-distance/server/Code.gs` (구글 시트 'KCL 안전거리 게임 체험자 데이터' + Apps Script)
+2026-12-24부터 체험 코드·개인정보 입력 없이 바로 플레이 (주행 기록·만족도 전송 중지). 예전 등록자는 첫 화면의 '내 등록 삭제'로 지울 수 있음. 서버: `safe-distance/server/Code.gs`
 
 © 2026 KOREA CONTENTS LAB. All rights reserved. 이용 조건은 [LICENSE](LICENSE)를 확인하세요.

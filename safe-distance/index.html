@@ -73,8 +73,8 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:90
     </div>
     <div id="reg-ok" hidden>
       <div class="codebox"><small>내 체험 코드</small><b id="r-show">SG-</b></div>
-      <p class="rmute" id="r-note">다른 기기에서도 이 코드로 이어서 할 수 있으니 적어 두세요.</p>
-      <div class="row"><button class="ghost sm" id="r-change" type="button">다른 코드로 바꾸기</button><button class="ghost sm" id="r-del" type="button">내 등록 삭제</button></div>
+      <p class="rmute" id="r-note">이제 체험 코드 없이 바로 할 수 있어요. 예전에 받은 코드가 이 기기에 남아 있으니, 등록 정보를 지우려면 아래 ‘내 등록 삭제’를 누르세요.</p>
+      <div class="row"><button class="ghost sm" id="r-change" type="button" hidden>다른 코드로 바꾸기</button><button class="ghost sm" id="r-del" type="button">내 등록 삭제</button></div>
     </div>
   </div>
   <div class="stages" id="stages"></div>
@@ -188,7 +188,7 @@ table.mem{border-collapse:collapse;width:100%;max-width:520px;font-size:15px}.me
   <ul class="tips" id="e-tips"></ul>
   <div id="e-line" class="rx"></div>
   <div id="e-mem"></div>
-  <div class="fb" id="fb"><h3>이 게임 어땠나요?</h3><p class="rmute" id="fb-sub">30초면 됩니다. 다음 버전을 만드는 데 그대로 반영합니다.</p><button class="ghost" id="fb-open" type="button">만족도·의견 남기기</button>
+  <div class="fb" id="fb" hidden><h3>이 게임 어땠나요?</h3><p class="rmute" id="fb-sub">30초면 됩니다. 다음 버전을 만드는 데 그대로 반영합니다.</p><button class="ghost" id="fb-open" type="button">만족도·의견 남기기</button>
    <div id="fb-form" hidden><div class="lbl">전체 만족도</div><div class="scale" id="fb-sat"></div><div class="lbl">친구나 동료에게 추천할 의향 (0 전혀 아님 ~ 10 매우 그렇다)</div><div class="scale" id="fb-nps"></div>
     <div class="lbl">도움이 된 점 (여러 개 고를 수 있어요)</div><div class="helps" id="fb-help"></div>
     <label class="lbl" for="fb-txt">의견 (선택, 300자)</label><textarea id="fb-txt" maxlength="300" placeholder="좋았던 점, 불편했던 점, 바라는 기능"></textarea><p class="rmute">이름·연락처는 적지 마세요. 이메일·전화번호 형태의 글자는 저장 전에 자동으로 가려집니다.</p>
@@ -1182,7 +1182,7 @@ pedal('p-brk','brk');pedal('p-acc','acc');
 const km={ArrowUp:'acc',KeyW:'acc',ArrowDown:'brk',KeyS:'brk',Space:'full'};
 addEventListener('keydown',e=>{if(km[e.code]&&G&&!G.over){K[km[e.code]]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{if(km[e.code])K[km[e.code]]=0});
-$('go').addEventListener('click',()=>{if(!REG.code){$('reg').scrollIntoView({behavior:'smooth'});return}start()});$('again').addEventListener('click',start);
+$('go').addEventListener('click',()=>{start()});$('again').addEventListener('click',start);
 $('next').addEventListener('click',()=>{pickStage(Math.min(si+1,STAGES.length-1));start()});
 $('home').addEventListener('click',()=>{$('end').hidden=true;$('start').hidden=false});
 $('quit').addEventListener('click',()=>{if(G&&!G.over)end()});
@@ -1204,7 +1204,7 @@ const REG={code:null,outbox:[],
     let c='',sum=0;for(let i=0;i<6;i++){const v=h[i]%32;c+=B32[v];sum+=v*(i+1)}return 'SG-'+c+B32[sum%32]},
   valid(code){code=(code||'').trim().toUpperCase().replace(/\s/g,'');const m=/^SG-?([A-Z2-9]{7})$/.exec(code);if(!m)return null;const b=m[1];let sum=0;
     for(let i=0;i<6;i++){const v=B32.indexOf(b[i]);if(v<0)return null;sum+=v*(i+1)}return B32[sum%32]===b[6]?'SG-'+b:null},
-  render(){const ok=!!this.code;$('reg-form').hidden=ok;$('reg-ok').hidden=!ok;if(ok)$('r-show').textContent=this.code;$('go').disabled=!ok;$('go-hint').textContent=ok?'':'먼저 위에서 체험 코드를 받으세요'},
+  render(){const ok=!!this.code;$('reg').hidden=!ok;$('reg-form').hidden=true;$('reg-ok').hidden=!ok;if(ok)$('r-show').textContent=this.code;$('go').disabled=false;$('go-hint').textContent=''},
   note(t){$('r-note').textContent=t},note2(t){const e=$('r-pv');if(e){e.textContent=t;e.hidden=!t}},
   queue(action,data){this.outbox.push({action,data});this.outbox=this.outbox.slice(-60);LS.set('sg-outbox',this.outbox);return this.flush()},
   async flush(){if(!API_URL||this.busy||!navigator.onLine)return false;this.busy=1;let ok=true;
@@ -1217,12 +1217,13 @@ const REG={code:null,outbox:[],
     if(r&&r.ok)this.note(r.mailed?'등록되었습니다. 코드를 이메일로도 보냈습니다.':'등록되었습니다. 다른 기기에서도 이 코드로 이어서 할 수 있으니 적어 두세요.');
     else if(r&&!r.ok)this.note('등록을 저장하지 못했습니다('+r.err+'). 체험은 그대로 할 수 있습니다.');
     else{this.queue('register',{code,email:f.email.trim().toLowerCase(),exp:f.exp,own:f.own,type:f.type||'',gender:f.gender,consent:CONSENT});this.note('인터넷 연결이 약해 등록을 이 기기에 보관했습니다. 연결되면 자동으로 보냅니다.')}},
-  async saveRun(r){if(!this.code||!API_URL)return;await this.queue('run',{code:this.code,run:r})},
+  async saveRun(r){return},
   async saveFb(f){if(!this.code)return false;if(!API_URL)return false;return this.queue('fb',{code:this.code,fb:f})},
   async withdraw(){const email=window.prompt('등록할 때 쓴 이메일을 입력하면 이 코드의 등록 정보·주행 기록·의견을 모두 지웁니다.');if(email==null)return;
     const code=this.code;let ok=false;if(API_URL&&code){try{const r=await api('withdraw',{code,email:email.trim().toLowerCase()});ok=!!(r&&r.ok);if(r&&r.err==='MATCH'){$('r-err').textContent='이메일이 이 코드와 맞지 않습니다.';return}}catch(e){}}
     this.outbox=this.outbox.filter(it=>it.data.code!==code);LS.set('sg-outbox',this.outbox);this.code=null;LS.del('sg-code');this.render();
     $('r-err').textContent=!API_URL?'이 기기에서 코드를 지웠습니다(미리보기라 저장된 기록은 없습니다).':ok?'등록 정보와 기록을 모두 지웠습니다.':'인터넷 연결 문제로 서버 기록을 지우지 못했습니다. 잠시 후 같은 코드로 다시 시도해 주세요.'}};
+try{REG.outbox=[];LS.set('sg-outbox',[])}catch(e){}
 // 등록 폼
 document.querySelectorAll('input[name=r-own]').forEach(r=>r.addEventListener('change',()=>{$('r-typef').hidden=r.value!=='예'||!r.checked}));
 $('rf').addEventListener('submit',async e=>{e.preventDefault();const err=$('r-err'),email=$('r-email').value.trim(),exp=$('r-exp').value,own=(document.querySelector('input[name=r-own]:checked')||{}).value,type=(document.querySelector('input[name=r-type]:checked')||{}).value,gender=(document.querySelector('input[name=r-gen]:checked')||{}).value;

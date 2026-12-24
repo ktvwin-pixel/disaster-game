@@ -2,8 +2,8 @@
  * 우리 동네 살얼음 수호대 · 이용신청 처리 서버 (Google Apps Script)
  *
  * 하는 일
- *  - 시범운영(2027년 12월 31일까지): 이메일 + 사는 곳(동)을 받으면 이용 코드를 바로 만들어 메일로 보냄
- *  - 유료 운영(2028년 1월 1일 01시부터): 신청을 "입금대기"로 받고 관리자에게 알림 메일을 보냄.
+ *  - 무료 운영(2026-12-24 대표 결정): 이메일 + 사는 곳(동)을 받으면 이용 코드를 바로 만들어 메일로 보냄
+ *  - (유료 운영 코드는 남겨 두었지만 PAID_FROM을 먼 미래로 두어 쓰지 않음): 신청을 "입금대기"로 받고 관리자에게 알림 메일을 보냄.
  *    관리자가 입금을 확인하고 관리자 화면에서 [코드 발급]을 누르면 그때 코드를 만들어 이용자 메일로 보냄
  *  - 이용 기간: 코드를 처음 쓴 날짜·시각부터 365일. 지나면 코드가 멈추고, 다시 쓰려면 연장 신청(유료)
  *  - 코드 재발급(이용 기간 안): 무료. 새 코드는 남은 기간만 쓸 수 있음
@@ -19,8 +19,8 @@ const APP_URL = 'https://ktvwin-pixel.github.io/disaster-game/icewatch/';
 const SEND_MAIL = true;
 const REISSUE_WAIT_SEC = 60;
 
-const PAID_FROM = new Date('2028-01-01T01:00:00+09:00'); // 이 시각부터 유료
-const PAID_FROM_TEXT = '2028년 1월 1일 01시';
+const PAID_FROM = new Date('2099-12-31T23:00:00+09:00'); // 무료 운영 (2026-12-24 결정). 유료로 바꿀 때만 날짜를 당기세요
+const PAID_FROM_TEXT = '정해지지 않음';
 const PRICE = 20000;                 // 1인 이용료 (부가가치세 포함)
 const VALID_DAYS = 365;              // 처음 쓴 때부터 이용 기간
 // 입금 계좌: 여기에 적거나, 프로젝트 설정 > 스크립트 속성에 BANK_INFO 로 넣으세요.
@@ -332,7 +332,7 @@ function mail_(to, subject, body) {
   if (!SEND_MAIL) return false;
   try {
     if (MailApp.getRemainingDailyQuota() < 1) return false;
-    const tail = isPaid_() ? '이용료는 1인 ' + won_(PRICE) + '(부가가치세 포함)이에요.' : '지금은 시범운영 기간이라 무료예요. ' + PAID_FROM_TEXT + '부터 이용료 ' + won_(PRICE) + '(부가가치세 포함)이 있어요.';
+    const tail = isPaid_() ? '이용료는 1인 ' + won_(PRICE) + '(부가가치세 포함)이에요.' : '이용료 없이 무료예요.';
     MailApp.sendEmail({to:to, subject:'[' + APP_NAME + '] ' + subject, name:APP_NAME,
       body: body + '\n\n앱 바로가기: ' + APP_URL + '\n\n' + tail + '\n이 메일은 이용 신청을 하신 분께만 보내요.\nKOREA CONTENTS LAB'});
     return true;
