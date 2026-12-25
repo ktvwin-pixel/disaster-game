@@ -1573,7 +1573,7 @@ function show(id){['scrSetup','scrMap','scrPlay','scrResult','scrResil','scrMeda
 
 /* ===================== 설정 화면 ===================== */
 function renderSetup(){
-  if($('startNote'))$('startNote').textContent=P.code?'인증 완료 · 7개 재난 훈련이 모두 열려 있어요.':"인증번호 없이 시작하면 '화재' 1종만 체험할 수 있어요.";
+  if($('startNote'))$('startNote').textContent=P.code?'인증 완료 · 7개 재난 훈련이 모두 열려 있어요.':memberOK()?'KCL 허브 회원 · 7개 재난 훈련이 모두 열려 있어요.':"인증번호 없이 시작하면 '화재' 1종만 체험할 수 있어요.";
   $('inName').value=P.name;
   $('segGender').innerHTML=[['m','남성'],['f','여성']].map(([k,l])=>`<button class="opt" aria-pressed="${P.g===k}" data-g="${k}" style="flex-direction:row;justify-content:center;padding:12px;font-size:15px">${l}</button>`).join('');
   $('segCostume').innerHTML=Object.entries(COST).map(([k,c])=>`<button class="opt" aria-pressed="${P.c===k}" data-c="${k}">${avatar(Object.assign({g:P.g},c))}<span>${c.n.replace('\n','<br>')}</span></button>`).join('');
@@ -1895,15 +1895,28 @@ let G=null;
 const START=6, PASS=8;
 /* 체험 모드: 인증번호가 없으면 '화재' 1종만 */
 const FREE='fire';
-const FULL=()=>!!P.code;
+/* KCL 허브 회원 통행증 (2026-12-25): 허브에 로그인한 회원이 허브에서 들어오면 24시간 7개 재난이 모두 열림. 랭킹·기록 이어하기는 인증번호만. */
+const KCL_HUB_API='https://script.google.com/macros/s/AKfycbyycom38BvEWaeRcOz2WRwT3oSCJwsUEj-vva5Dxr7zanve7BuAX6rs_luTf47sAx9Z/exec',KCL_MP='kcl_hub_member';
+function memberOK(){try{const x=JSON.parse(localStorage.getItem(KCL_MP)||'null');return !!(x&&x.u>Date.now());}catch(e){return false;}}
+(function(){
+  let pass='';
+  try{const u=new URL(location.href);pass=u.searchParams.get('kclpass')||'';if(pass){u.searchParams.delete('kclpass');history.replaceState(null,'',u.pathname+(u.searchParams.toString()?'?'+u.searchParams.toString():'')+u.hash);}}catch(e){}
+  if(!/^m1\.[0-9a-z]{6,12}\.[A-Za-z0-9_-]{32}$/.test(pass))return;
+  fetch(KCL_HUB_API,{method:'POST',body:JSON.stringify({action:'member_pass_check',pass})}).then(r=>r.json()).then(j=>{
+    if(!(j&&j.ok&&j.until))return;
+    try{localStorage.setItem(KCL_MP,JSON.stringify({u:Math.min(+j.until,Date.now()+864e5)}));}catch(e){}
+    try{if(!$('scrMap').hidden)renderMap();else if(!$('scrSetup').hidden&&$('startNote'))$('startNote').textContent='KCL 허브 회원 · 7개 재난 훈련이 모두 열려 있어요.';}catch(e){}
+  }).catch(()=>{});
+})();
+const FULL=()=>!!P.code||memberOK();
 function gate(kind,d){
   const g=$('gateSheet');
   const lockedList=ORDER.filter(k=>k!==FREE).map(k=>D[k].n).join(' · ');
   $('gateBody').innerHTML=kind==='trialEnd'
     ?`<div class="gicon">🎖️</div><div class="ptitle">화재 체험을 마쳤어요</div>
-      <div class="pinfo">인증번호를 발급받으시면 <b>${lockedList}</b>까지 <b>모든 유형의 재난 대응</b>을 준비할 수 있습니다.<br>랭킹 참여와 기록 이어하기도 함께 열립니다.</div>`
+      <div class="pinfo">인증번호를 발급받으시면 <b>${lockedList}</b>까지 <b>모든 유형의 재난 대응</b>을 준비할 수 있습니다.<br>랭킹 참여와 기록 이어하기도 함께 열립니다.<br>KCL 허브 회원은 허브에 로그인한 뒤 허브의 게임 링크로 들어오면 7개 훈련을 모두 할 수 있어요.</div>`
     :`<div class="gicon">🔒</div><div class="ptitle">${d?D[d].n+' 훈련은 인증 후 열려요':'인증 후 열리는 훈련이에요'}</div>
-      <div class="pinfo">인증번호 없이 체험할 수 있는 훈련은 <b>화재</b> 1종입니다. 기관이나 개인으로 인증번호를 받으면 7개 재난 훈련을 모두 할 수 있어요.</div>`;
+      <div class="pinfo">인증번호 없이 체험할 수 있는 훈련은 <b>화재</b> 1종입니다. 기관이나 개인으로 인증번호를 받거나, KCL 허브에 로그인한 뒤 허브의 게임 링크로 들어오면 7개 재난 훈련을 모두 할 수 있어요.</div>`;
   $('btnGateTry').textContent=kind==='trialEnd'?'결과 화면 보기':'화재 체험하기';
   $('btnGateTry').onclick=kind==='trialEnd'?closeGate:()=>{closeGate();startStage(FREE);};
   g.hidden=false;$('btnGateApply').focus();
