@@ -70,5 +70,18 @@
     draw();
     return true;
   }
-  window.KCLTour={run:run,close:close,seen:seen,reset:function(k){try{localStorage.removeItem('kclTour:'+k);}catch(e){}}};
+  /* 화면 구석에 '사용법' 버튼을 달고, 처음 온 사람에게는 안내를 한 번 자동으로 보여 줍니다. */
+  function help(key,steps,opt){
+    opt=opt||{};
+    function go(force){run(key,typeof steps==='function'?steps():steps,{force:force,label:opt.label,endLabel:opt.endLabel});}
+    function add(){
+      css();
+      if(!document.getElementById('kt-fab-css')){var st=document.createElement('style');st.id='kt-fab-css';st.textContent='.kt-fab{position:fixed;z-index:99980;bottom:calc(14px + env(safe-area-inset-bottom));'+(opt.side==='right'?'right':'left')+':14px;border:0;border-radius:999px;padding:9px 14px;background:#137a77;color:#fff;font:700 14px/1 "Pretendard","Noto Sans KR",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}.kt-fab:focus-visible{outline:3px solid #ffb020}@media print{.kt-fab{display:none}}';document.head.appendChild(st);}
+      if(!opt.noButton&&!document.getElementById('kt-fab-'+key)){var b=document.createElement('button');b.type='button';b.className='kt-fab';b.id='kt-fab-'+key;b.textContent='? 사용법';b.setAttribute('aria-label','사용법 보기');b.onclick=function(){go(true);};document.body.appendChild(b);}
+      if(!seen(key))setTimeout(function(){go(false);},opt.delay||700);
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+    return go;
+  }
+  window.KCLTour={run:run,help:help,close:close,seen:seen,reset:function(k){try{localStorage.removeItem('kclTour:'+k);}catch(e){}}};
 })();

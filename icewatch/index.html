@@ -870,5 +870,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
 applyFs();hud();render();reverify();loadCfg();
 }
 </script>
+<script src="../shared/kcl-tour.js"></script>
+<script>
+/* KCL 처음 사용 안내 */
+KCLTour&&KCLTour.help('ice-start',[
+ {title:'우리 동네 살얼음 수호대',text:'겨울철 살얼음·빙판길 사고를 막는 시민 참여 훈련입니다. 무료로 쓸 수 있어요.'},
+ {title:'1. 화면 두 구역',text:'파란 구역은 지금 상황 확인(결빙 위험 예보, 신고 구분), 주황 구역은 실전 게임입니다.'},
+ {title:'2. 오늘의 추천 미션부터',text:'동네 15곳의 위험 원리와 바로 할 일을 미션으로 익힙니다. 하루 한 곳씩 반복하면 겨울 내내 몸에 익어요.'},
+ {title:'3. 바로 찾기와 신고',text:'장소·날씨·가진 물건으로 지금 할 일을 찾고, 119·112·110 중 어디에 알릴지 구분해 보세요.'},
+ {title:'4. 실천 확인',text:'게임이 끝나면 실천 확인 질문에 답하세요. 실제 골목에서 한 번 해 보는 것이 진짜 훈련입니다.'}
+],{endLabel:'미션 시작'});
+</script>
 </body>
 </html>
