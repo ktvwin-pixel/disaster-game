@@ -5,9 +5,9 @@
    - 외부 서버에 아무것도 보내지 않습니다(기기 안 localStorage 만 사용). */
 (function(){
   if(window.KCLTour)return;
-  var CSS='.kt-dim{position:fixed;inset:0;z-index:99990;background:rgba(8,12,24,.55)}'+
-  '.kt-hole{position:fixed;z-index:99991;border-radius:12px;box-shadow:0 0 0 4px #ffb020,0 0 0 9999px rgba(8,12,24,.55);pointer-events:none;transition:all .2s}'+
-  '.kt-box{position:fixed;z-index:99992;max-width:min(340px,calc(100vw - 24px));background:#fff;color:#1e2b2f;border-radius:14px;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.55 "Pretendard","Noto Sans KR",system-ui,sans-serif}'+
+  var CSS='.kt-dim{position:fixed;inset:0;z-index:2147483600;background:rgba(8,12,24,.55)}'+
+  '.kt-hole{position:fixed;z-index:2147483601;border-radius:12px;box-shadow:0 0 0 4px #ffb020,0 0 0 9999px rgba(8,12,24,.55);pointer-events:none;transition:all .2s}'+
+  '.kt-box{position:fixed;z-index:2147483602;max-width:min(340px,calc(100vw - 24px));background:#fff;color:#1e2b2f;border-radius:14px;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:15px/1.55 "Pretendard","Noto Sans KR",system-ui,sans-serif}'+
   '.kt-step{font-size:12px;font-weight:700;color:#137a77;margin-bottom:4px}'+
   '.kt-t{font-size:17px;font-weight:800;margin:0 0 6px}'+
   '.kt-x{margin:0 0 12px;white-space:pre-line}'+
@@ -76,8 +76,9 @@
     function go(force){run(key,typeof steps==='function'?steps():steps,{force:force,label:opt.label,endLabel:opt.endLabel});}
     function add(){
       css();
-      if(!document.getElementById('kt-fab-css')){var st=document.createElement('style');st.id='kt-fab-css';st.textContent='.kt-fab{position:fixed;z-index:99980;bottom:calc(14px + env(safe-area-inset-bottom));'+(opt.side==='right'?'right':'left')+':14px;border:0;border-radius:999px;padding:9px 14px;background:#137a77;color:#fff;font:700 14px/1 "Pretendard","Noto Sans KR",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}.kt-fab:focus-visible{outline:3px solid #ffb020}@media print{.kt-fab{display:none}}';document.head.appendChild(st);}
-      if(!opt.noButton&&!document.getElementById('kt-fab-'+key)){var b=document.createElement('button');b.type='button';b.className='kt-fab';b.id='kt-fab-'+key;b.textContent='? 사용법';b.setAttribute('aria-label','사용법 보기');b.onclick=function(){go(true);};document.body.appendChild(b);}
+      if(!document.getElementById('kt-fab-css')){var st=document.createElement('style');st.id='kt-fab-css';st.textContent='.kt-fab{position:fixed;z-index:2147483590;bottom:calc('+(opt.offset||14)+'px + env(safe-area-inset-bottom));'+(opt.side==='right'?'right':'left')+':14px;border:0;border-radius:999px;padding:9px 14px;background:#137a77;color:#fff;font:700 14px/1 "Pretendard","Noto Sans KR",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}.kt-fab:focus-visible{outline:3px solid #ffb020}@media print{.kt-fab{display:none}}';document.head.appendChild(st);}
+      if(!opt.noButton&&!document.getElementById('kt-fab-'+key)){var b=document.createElement('button');b.type='button';b.className='kt-fab';b.id='kt-fab-'+key;b.textContent='? 사용법';b.setAttribute('aria-label','사용법 보기');b.onclick=function(){go(true);};document.body.appendChild(b);
+        if(opt.showOn)setInterval(function(){b.style.display=vis(document.querySelector(opt.showOn))?'':'none';},700);}
       if(!seen(key))setTimeout(function(){go(false);},opt.delay||700);
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
