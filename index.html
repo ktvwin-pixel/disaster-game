@@ -2619,7 +2619,7 @@ function finish(){
   if(!FULL()&&d===FREE)setTimeout(()=>gate('trialEnd'),1100);
   resultRank(pass,counts.good);
   const b=id=>$(id)&&($(id).onclick=fn[id]);
-  const fn={rMedal:()=>resilSummary(true),rNext:()=>{const left=ORDER.filter(k=>!P.cleared[k]);startStage(left[0]);},rRetry:()=>startStage(d),rMap:()=>{renderMap();show('scrMap');}};
+  const fn={rMedal:()=>resilSummary(true),rNext:()=>{const left=ORDER.filter(k=>!P.cleared[k]);startStage(left[0]);},rRetry:()=>{if(window.kclWeak)kclWeak.setFocus(d);startStage(d);},rMap:()=>{renderMap();show('scrMap');}};
   Object.keys(fn).forEach(b);
 }
 function medal(){
@@ -2754,12 +2754,13 @@ const kclWeak=(()=>{
     el.innerHTML=`<b>반복 훈련 ${lvn}단계 · ${LV[lvn][0]}</b> ${LV[lvn][1]}.`+(w.length?`<br><b>지난번 놓친 포인트</b> ${w.map(x=>esc(x.lab)).join(', ')} · 이번엔 꼭 넣어 보세요.`:'');
     $('log').appendChild(el);hintLabel();}
   function resultHTML(miss){const u=[...new Set(miss||[])];
+    const more=u.length>5?` 외 ${u.length-5}개`:'';
     if(!u.length)return `<div class="sit" style="text-align:left"><b>놓친 핵심 포인트 없음</b> 다음엔 한 단계 높은 반복 훈련으로 이어집니다.</div>`;
-    return `<div class="sit" style="text-align:left"><b>이번에 놓친 핵심 포인트</b><br>${u.map(esc).join(', ')}<br><span class="muted" style="font-size:13px">약점 노트에 저장했어요. 현장 지도의 '약점 반복 훈련'에서 다시 연습할 수 있어요.</span></div>`;}
+    return `<div class="sit" style="text-align:left"><b>이번에 놓친 핵심 포인트</b><br>${u.slice(0,5).map(esc).join(', ')}${more}<br><span class="muted" style="font-size:13px">약점 노트에 저장했어요. 현장 지도의 '약점 반복 훈련'에서 다시 연습할 수 있어요.</span></div>`;}
   function mapCard(){let box=$('kwCard');if(!box){box=document.createElement('div');box.id='kwCard';const th=document.querySelector('#scrMap .tilehead');th.parentNode.insertBefore(box,th);}
     const w=allWeak();const lock=d=>!FULL()&&d!==FREE;const go=w.find(x=>!lock(x.d));
     box.innerHTML=w.length?`<div class="sit" style="margin:0 0 10px"><b>약점 반복 훈련</b> 자주 놓친 포인트<br>${w.slice(0,4).map(x=>`${D[x.d].n} · ${esc(x.lab)} <span class="muted">(${x.n}번)</span>`).join('<br>')}${go?`<div style="margin-top:8px"><button class="btn small" type="button" id="kwGo">${D[go.d].n} 현장 약점 훈련</button></div>`:''}</div>`:'';
-    if(go)$('kwGo').onclick=()=>startStage(go.d);
+    if(go)$('kwGo').onclick=()=>{kclWeak.setFocus(go.d);startStage(go.d);};
     document.querySelectorAll('#tiles [data-d]').forEach(t=>{const d=t.dataset.d;const s=t.querySelector('.tst');if(s&&!t.classList.contains('locked')&&!s.querySelector('.kwlv'))s.insertAdjacentHTML('beforeend',` <span class="kwlv">· ${LV[lv(d)][0]}</span>`);});
     const mm=$('mapMenu');if(mm&&!$('kwMode')){mm.insertAdjacentHTML('beforeend','<button class="btn ghost" id="kwMode" type="button"></button><button class="btn ghost" id="kwHelp" type="button">사용법 다시 보기</button><button class="btn ghost" id="kwClear" type="button">약점 노트 지우기</button>');
       $('kwMode').onclick=()=>{W.mode=W.mode==='learn'?'auto':'learn';sv();modeLabel();renderMap();};
@@ -2767,7 +2768,17 @@ const kclWeak=(()=>{
       $('kwClear').onclick=()=>{W.m={};sv();renderMap();};}
     modeLabel();}
   function modeLabel(){const b=$('kwMode');if(b)b.textContent=W.mode==='learn'?'훈련 단계: 익히기 고정 (수업용)':'훈련 단계: 자동 (반복할수록 어려워짐)';}
-  return {note,run,useHint,hintLabel,remind,resultHTML,mapCard,lv,LV};
+  let focus=null;
+  const labsOf=q=>(q&&Array.isArray(q[1])?q[1]:[]).map(g=>g[0]);
+  function score(q,set){return labsOf(q).filter(l=>set.has(l)).length;}
+  function focusSet(d){return focus===d?new Set(weakOf(d).map(x=>x.lab)):null;}
+  function pickScenario(d,orig){const set=focusSet(d);if(!set||!set.size)return orig(d);
+    const pool=S.filter(x=>x.d===d);const sc=x=>x.t.concat(x.x.map(q=>q.slice(1)),x.m).reduce((a,q)=>a+score(q,set),0);
+    const best=pool.slice().sort((a,b)=>sc(b)-sc(a))[0];return sc(best)?best:orig(d);}
+  function pickTurns(sObj,orig){const set=focusSet(sObj.d);if(!set||!set.size)return orig(sObj);
+    const v=[0,1,2,3,4].map(k=>{const c=[sObj.t[k]].concat(sObj.x.filter(q=>q[0]===k+1).map(q=>q.slice(1)));return c.slice().sort((a,b)=>score(b,set)-score(a,set))[0];});
+    const p=sObj.m.map(q=>{const t=q.slice();t.press=1;return t;});focus=null;return v.concat(p);}
+  return {note,run,useHint,hintLabel,remind,resultHTML,mapCard,lv,LV,setFocus:d=>{focus=d;},pickScenario,pickTurns};
 })();
 
 /* 처음 사용 안내 */
@@ -2794,6 +2805,8 @@ const KCL_TOURS={
 };
 function kclTourGo(k,force){if(!window.KCLTour)return;if(k==='map'&&!$('kwCard').innerHTML)return KCLTour.run('dg-'+k,KCL_TOURS.map.filter(s=>s.sel!=='#kwCard'),{force,label:'사용 안내'});KCLTour.run('dg-'+k,KCL_TOURS[k],{force,label:'사용 안내'});}
 (function(){
+  const _cs=chooseScenario;chooseScenario=function(d){return kclWeak.pickScenario(d,_cs);};
+  const _bt=buildTurns;buildTurns=function(x){return kclWeak.pickTurns(x,_bt);};
   const _show=show;
   show=function(id){_show(id);if(id==='scrMap'){kclWeak.mapCard();setTimeout(()=>kclTourGo('map'),400);}};
   const _rm=renderMap;renderMap=function(){_rm();kclWeak.mapCard();};
