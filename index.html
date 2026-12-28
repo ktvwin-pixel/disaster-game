@@ -2763,7 +2763,7 @@ const kclWeak=(()=>{
     document.querySelectorAll('#tiles [data-d]').forEach(t=>{const d=t.dataset.d;const s=t.querySelector('.tst');if(s&&!t.classList.contains('locked')&&!s.querySelector('.kwlv'))s.insertAdjacentHTML('beforeend',` <span class="kwlv">· ${LV[lv(d)][0]}</span>`);});
     const mm=$('mapMenu');if(mm&&!$('kwMode')){mm.insertAdjacentHTML('beforeend','<button class="btn ghost" id="kwMode" type="button"></button><button class="btn ghost" id="kwHelp" type="button">사용법 다시 보기</button><button class="btn ghost" id="kwClear" type="button">약점 노트 지우기</button>');
       $('kwMode').onclick=()=>{W.mode=W.mode==='learn'?'auto':'learn';sv();modeLabel();renderMap();};
-      $('kwHelp').onclick=()=>{mm.hidden=true;tour('map',true);};
+      $('kwHelp').onclick=()=>{mm.hidden=true;kclTourGo('map',true);};
       $('kwClear').onclick=()=>{W.m={};sv();renderMap();};}
     modeLabel();}
   function modeLabel(){const b=$('kwMode');if(b)b.textContent=W.mode==='learn'?'훈련 단계: 익히기 고정 (수업용)':'훈련 단계: 자동 (반복할수록 어려워짐)';}
@@ -2771,7 +2771,7 @@ const kclWeak=(()=>{
 })();
 
 /* 처음 사용 안내 */
-const KT={
+const KCL_TOURS={
   setup:[
     {sel:'#preview',title:'재난소통 영웅 훈련소',text:'재난 현장에서 피해자·시민·기자에게 건넬 말을 직접 써 보는 훈련입니다.\n한 현장은 대화 5번 + 기자 질문 3번이에요.'},
     {sel:'#inName',title:'1. 대원 정보',text:'이름(닉네임)과 복장을 고르세요. 복장은 현장에서 내 역할(시민·공무원·소방·경찰)을 정합니다.'},
@@ -2792,14 +2792,14 @@ const KT={
     {sel:'#btnSend',title:'답변 전달',text:'전달하면 상대의 반응과 피드백이 바로 나옵니다. 기자 질문에는 확인된 수치와 다음 발표 시각을 넣어 보세요.'}
   ]
 };
-function tour(k,force){if(!window.KCLTour)return;if(k==='map'&&!$('kwCard').innerHTML)return KCLTour.run('dg-'+k,KT.map.filter(s=>s.sel!=='#kwCard'),{force,label:'사용 안내'});KCLTour.run('dg-'+k,KT[k],{force,label:'사용 안내'});}
+function kclTourGo(k,force){if(!window.KCLTour)return;if(k==='map'&&!$('kwCard').innerHTML)return KCLTour.run('dg-'+k,KCL_TOURS.map.filter(s=>s.sel!=='#kwCard'),{force,label:'사용 안내'});KCLTour.run('dg-'+k,KCL_TOURS[k],{force,label:'사용 안내'});}
 (function(){
   const _show=show;
-  show=function(id){_show(id);if(id==='scrMap'){kclWeak.mapCard();setTimeout(()=>tour('map'),400);}};
+  show=function(id){_show(id);if(id==='scrMap'){kclWeak.mapCard();setTimeout(()=>kclTourGo('map'),400);}};
   const _rm=renderMap;renderMap=function(){_rm();kclWeak.mapCard();};
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#btnBriefGo')&&!$('scrPlay').hidden)setTimeout(()=>tour('play'),350);},true);
-  const pi=$('pauseInfo');if(pi&&!$('kwHelpP')){pi.insertAdjacentHTML('afterend','<button class="btn ghost" id="kwHelpP" type="button">사용법 보기</button>');$('kwHelpP').onclick=()=>{$('pauseSheet').hidden=true;tour('play',true);};}
-  if(!$('scrSetup').hidden)setTimeout(()=>tour('setup'),600);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#btnBriefGo')&&!$('scrPlay').hidden)setTimeout(()=>kclTourGo('play'),350);},true);
+  const pi=$('pauseInfo');if(pi&&!$('kwHelpP')){pi.insertAdjacentHTML('afterend','<button class="btn ghost" id="kwHelpP" type="button">사용법 보기</button>');$('kwHelpP').onclick=()=>{$('pauseSheet').hidden=true;kclTourGo('play',true);};}
+  if(!$('scrSetup').hidden)setTimeout(()=>kclTourGo('setup'),600);
 })();
 </script>
 </body>

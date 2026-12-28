@@ -42,7 +42,7 @@
         hole.style.display='block';dim.style.background='transparent';
         hole.style.left=(r.left-p)+'px';hole.style.top=(r.top-p)+'px';hole.style.width=(r.width+p*2)+'px';hole.style.height=(r.height+p*2)+'px';
         var bw=box.offsetWidth,bh=box.offsetHeight,vw=innerWidth,vh=innerHeight;
-        var top=r.bottom+14; if(top+bh>vh-8)top=r.top-bh-14; if(top<8)top=Math.max(8,(vh-bh)/2);
+        var top=r.bottom+14; if(top+bh>vh-8)top=r.top-bh-14; if(top<8)top=Math.max(8,vh-bh-12);
         var left=Math.min(Math.max(12,r.left+r.width/2-bw/2),vw-bw-12);
         box.style.top=top+'px';box.style.left=left+'px';
       }else{
