@@ -1,6 +1,25 @@
 ﻿<!doctype html>
 <html lang="ko">
 <head>
+<meta name="referrer" content="no-referrer">
+<script>
+const heroHubCheck=(async()=>{
+ const key='kcl_hub_member';
+ try{
+  const u=new URL(location.href),v=u.searchParams.getAll('kclpass');
+  if(!v.length)return;
+  u.searchParams.delete('kclpass');
+  history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+  localStorage.removeItem(key);
+  const pass=v[0];
+  if(v.length!==1||!/^m1\.[0-9a-z]{6,12}\.[A-Za-z0-9_-]{32}$/.test(pass))return;
+  const r=await fetch('https://script.google.com/macros/s/AKfycbyycom38BvEWaeRcOz2WRwT3oSCJwsUEj-vva5Dxr7zanve7BuAX6rs_luTf47sAx9Z/exec',{method:'POST',body:JSON.stringify({action:'member_pass_check',pass}),signal:AbortSignal.timeout(12000)});
+  if(!r.ok)return;
+  const j=await r.json();
+  if(j?.ok===true&&Number.isSafeInteger(j.until)&&j.until>Date.now())localStorage.setItem(key,JSON.stringify({u:Math.min(j.until,Date.now()+86400000)}));
+ }catch{try{localStorage.removeItem(key)}catch{}}
+})();
+</script>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -683,31 +702,33 @@ h1,h2,h3{color:var(--ink)}
     <div class="card">
     <div class="cardh"><span>1</span>대원 만들기</div>
     <div class="preview" id="preview"></div>
-    <div class="field">
-      <label for="inName">대원 이름</label>
-      <input id="inName" maxlength="10" placeholder="예: 김안전" autocomplete="off">
-    </div>
-    <div class="field">
-      <span class="lab">성별</span>
-      <div class="seg" id="segGender"></div>
-    </div>
+
+
+
+
+
+
+
+
     <div class="field">
       <span class="lab">복장</span>
       <div class="costumes" id="segCostume"></div>
     </div>
     </div>
     <div class="card">
-    <div class="cardh"><span>2</span>인증하기 <small>없으면 '화재' 체험만</small></div>
+<div class="cardh"><span>2</span>훈련 이용 안내</div>
+<p id="hubHeroInfo" role="status" style="line-height:1.6;word-break:keep-all">로그인 없이 화재 현장을 체험할 수 있습니다.</p>
+<a id="hubHeroLink" class="btn" href="https://kclhub.imweb.me/">KCL 허브 가입·로그인</a><details><summary style="margin:15px 0;cursor:pointer">예전에 승인받은 분</summary>
     <div class="field">
-      <label for="inCode" id="codeLabel">인증번호 <span class="muted" style="font-weight:400">7개 재난 전체 · 랭킹 · 이어하기</span></label>
+<label for="inCode" id="codeLabel">기존 인증번호</label>
       <div class="codeform"><input id="inCode" placeholder="KCL-XXXX-XXXX" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn ghost" id="btnLoad" type="button">불러오기</button></div>
-      <div class="formmsg" id="loadMsg" role="status">기관이나 개인으로 받은 인증번호를 넣으면 7개 재난 훈련이 모두 열립니다.</div>
-      <div id="spApply"></div>
-    </div>
+<div class="formmsg" id="loadMsg" role="status">기존 번호로 승인 여부를 확인합니다.</div>
+
+</div></details>
     </div>
     <div class="stickbar"><button class="btn" id="btnStart">훈련 시작 <span aria-hidden="true">›</span></button><p class="startnote" id="startNote"></p></div>
     <div class="subrow"><button class="btn ghost small" data-snd>배경음악</button><button class="btn ghost small" data-rank>랭킹 보기</button></div>
-    <div class="foot">© 2026 KOREA CONTENTS LAB. All rights reserved.<button class="linkbtn" data-rights>저작권 정보</button><div class="rights" data-rightsbox hidden></div></div>
+    <div class="foot">© 2026 KOREA CONTENTS LAB. All rights reserved.<button class="linkbtn" data-rights>저작권 정보</button><div class="rights" data-rightsbox hidden></div></div><div class="foot" style="line-height:1.7;word-break:keep-all"><a style="color:inherit" href="https://kclhub.imweb.me/">자세한 이용 안내는 KCL 허브에서<br>개인정보 처리방침은 KCL 허브에서 확인할 수 있습니다</a><br>KCL 허브 1:1 문의 또는 2025koreacl@gmail.com<br>실제 대응은 기관 지침과 현장 안내 우선</div>
   </section>
 
   <!-- MAP -->
@@ -728,7 +749,7 @@ h1,h2,h3{color:var(--ink)}
         <button class="btn ghost" id="btnReset">진행 기록 초기화</button>
       </div>
       <p class="muted" id="resetMsg" style="text-align:center;font-size:12px;margin:0" hidden></p>
-      <div class="trialbar" id="trialBar" hidden><b>체험 모드</b> 지금은 '화재' 1종만 열려 있어요. 인증번호를 받으면 7개 재난이 모두 열립니다. <button class="btn small" type="button" id="btnTrialApply">인증번호 받기</button></div>
+<div class="trialbar" id="trialBar" hidden>화재 현장 체험 중 · 허브 회원은 전체 무료 <button class="btn small" id="btnTrialApply">KCL 허브 가입·로그인</button></div>
       <button class="btn go" id="btnRandom"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h17v12H2zM19 9h6l4 4v4h-10z"/><circle cx="8" cy="19" r="2.5" fill="currentColor"/><circle cx="24" cy="19" r="2.5" fill="currentColor"/><path d="M8 8v5M5.5 10.5h5" stroke-width="2.2"/></svg><span id="goLabel">현장으로 출동</span> <span aria-hidden="true">›</span></button>
       <div class="tilehead"><b>현장 선택</b><span id="tileSum"></span></div>
       <div class="tiles" id="tiles"></div>
@@ -1574,14 +1595,14 @@ function show(id){['scrSetup','scrMap','scrPlay','scrResult','scrResil','scrMeda
 /* ===================== 설정 화면 ===================== */
 function renderSetup(){
   if($('startNote'))$('startNote').textContent=P.code?'인증 완료 · 7개 재난 훈련이 모두 열려 있어요.':memberOK()?'KCL 허브 회원 · 7개 재난 훈련이 모두 열려 있어요.':"인증번호 없이 시작하면 '화재' 1종만 체험할 수 있어요.";
-  $('inName').value=P.name;
-  $('segGender').innerHTML=[['m','남성'],['f','여성']].map(([k,l])=>`<button class="opt" aria-pressed="${P.g===k}" data-g="${k}" style="flex-direction:row;justify-content:center;padding:12px;font-size:15px">${l}</button>`).join('');
+
+
   $('segCostume').innerHTML=Object.entries(COST).map(([k,c])=>`<button class="opt" aria-pressed="${P.c===k}" data-c="${k}">${avatar(Object.assign({g:P.g},c))}<span>${c.n.replace('\n','<br>')}</span></button>`).join('');
-  $('preview').innerHTML=me('good')+`<div><div class="eyebrow">대원 카드</div><div style="font-family:var(--display);font-size:24px">${esc(P.name||'이름 없음')}</div><div class="muted" style="font-size:13px">${COST[P.c].n.replace('\n',' ')} · ${P.g==='m'?'남성':'여성'}</div></div>`;
+  $('preview').innerHTML=me('good')+`<div><div class="eyebrow">대원 카드</div><div style="font-family:var(--display);font-size:24px">${esc(P.name||'새내기')}</div><div class="muted" style="font-size:13px">${COST[P.c].n.replace('\n',' ')}</div></div>`;
 }
-$('segGender').onclick=e=>{const b=e.target.closest('[data-g]');if(b){P.g=b.dataset.g;renderSetup();}};
+
 $('segCostume').onclick=e=>{const b=e.target.closest('[data-c]');if(b){P.c=b.dataset.c;renderSetup();}};
-$('inName').oninput=e=>{P.name=e.target.value.trim();$('preview').querySelector('div div:nth-child(2)').textContent=P.name||'이름 없음';};
+
 async function loadByCode(raw){
   const msg=$('loadMsg'),btn=$('btnLoad');
   if(!String(raw||'').trim()){msg.className='formmsg err';msg.textContent='인증번호를 입력하세요.';return false;}
@@ -1591,7 +1612,7 @@ async function loadByCode(raw){
     const pf=applyProfile(res);
     renderSetup();renderBanner();
     msg.className='formmsg ok';
-    msg.textContent=pf?`${P.name} ${rank()}님, 다시 오신 걸 환영해요! 통과 관문 ${ORDER.filter(d=>P.cleared[d]).length}/7${P.rk&&P.rk.rank?` · 현재 ${P.rk.rank}위 (${P.rk.total}점)`:''}`:'인증번호가 확인되었습니다. 지금부터 훈련 기록이 랭킹에 쌓입니다.';
+    msg.textContent=pf?`${P.name} ${rank()}님, 다시 오신 걸 환영해요! 통과 관문 ${ORDER.filter(d=>P.cleared[d]).length}/7${P.rk&&P.rk.rank?` · 현재 ${P.rk.rank}위 (${P.rk.total}점)`:''}`:'인증번호가 확인되었습니다. 새 기록은 이 브라우저에만 저장됩니다.';
     sfx('good');btn.disabled=false;return true;
   }catch(e){msg.className='formmsg err';msg.textContent=errText(e);btn.disabled=false;return false;}
 }
@@ -1630,13 +1651,13 @@ $('btnReset').onclick=()=>{
 };
 
 /* ===================== 중간 저장 · 이어하기 ===================== */
-/* 진행 상황(이름·복장·통과 관문·진행 중인 대화)을 이 기기에 14일간 저장합니다. 인증번호는 저장하지 않습니다. */
+/* 진행 상황(복장·통과 관문·진행 중인 대화)을 이 기기에 14일간 저장합니다. 인증번호는 저장하지 않습니다. */
 const SAVE='disasterHeroSaveV2', SAVE_DAYS=14;
 function saveProgress(){
   try{
     const g=G&&!G.done?{d:G.d,sid:G.s.id,t:G.t.map(x=>({a:Array.from(x),p:x.press?1:0})),turn:G.turn,power:G.power,rec:G.rec,rep:REPORTERS.indexOf(G.rep),shown:G.shown||[],answered:!!G.answered,fv:G.fv}:null;
     if(!g&&!Object.keys(P.cleared).length&&!P.tot)return;
-    localStorage.setItem(SAVE,JSON.stringify({v:2,at:Date.now(),p:{name:P.name,g:P.g,c:P.c,cleared:P.cleared,res:P.res||{},seen:P.seen,tot:P.tot,good:P.good,hadCode:!!P.code},g}));
+    localStorage.setItem(SAVE,JSON.stringify({v:2,at:Date.now(),p:{c:P.c,cleared:P.cleared,res:P.res||{},seen:P.seen,tot:P.tot,good:P.good,hadCode:!!P.code},g}));
   }catch(e){}
 }
 function loadProgress(){
@@ -1651,11 +1672,11 @@ function renderResume(){
   const n=ORDER.filter(d=>x.p.cleared&&x.p.cleared[d]).length, dt=new Date(x.at);
   const when=`${dt.getMonth()+1}월 ${dt.getDate()}일 ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
   const where=x.g?`<b>${D[x.g.d].n} 현장</b> 대화 ${Math.min(x.g.turn+1,x.g.t.length)}/${x.g.t.length}${x.g.answered?' 답변 완료':''} · 파워 ${x.g.power}/10`:`통과 관문 <b>${n}/7</b>`;
-  box.innerHTML=`<div class="rctop"><span class="rcav">${avatar(Object.assign({g:x.p.g,mood:'good'},COST[x.p.c]||COST.lime))}</span>
-    <div><div class="eyebrow">멈춘 훈련이 있어요</div><div class="rcname">${esc(x.p.name||'새내기')} <small>${(COST[x.p.c]||COST.lime).n.replace('\n',' ')}</small></div>
+  box.innerHTML=`<div class="rctop"><span class="rcav">${avatar(Object.assign({g:"m",mood:'good'},COST[x.p.c]||COST.lime))}</span>
+    <div><div class="eyebrow">멈춘 훈련이 있어요</div><div class="rcname">${esc('훈련 대원')} <small>${(COST[x.p.c]||COST.lime).n.replace('\n',' ')}</small></div>
     <div class="rcwhere">${where}</div><div class="rcwhen">저장 ${when}</div></div></div>
     <div class="rcbtns"><button class="btn" id="btnResume" type="button">이어서 하기</button><button class="btn ghost" id="btnFresh" type="button">처음부터</button></div>
-    ${x.p.hadCode?'<div class="rcnote">인증번호를 쓰셨다면 아래 칸에 다시 넣고 <b>불러오기</b>를 누르세요. 랭킹 기록도 함께 이어집니다.</div>':''}
+    ${x.p.hadCode?'<div class="rcnote">인증번호를 쓰셨다면 아래 칸에 다시 넣고 <b>불러오기</b>를 누르세요. 기존 순위도 확인할 수 있습니다.</div>':''}
     <div class="rcnote">공용 기기라면 훈련을 마친 뒤 <b>처음부터</b>를 눌러 저장 기록을 지워 주세요.</div>`;
   box.hidden=false;
   $('btnResume').onclick=()=>resumeProgress();
@@ -1665,12 +1686,12 @@ function renderResume(){
 }
 function resumeProgress(){
   const x=loadProgress();if(!x)return;
-  const p=x.p;if(p.name)P.name=p.name;
-  if(p.g==='m'||p.g==='f')P.g=p.g; if(COST[p.c])P.c=p.c;
+  const p=x.p;P.name="새내기";
+  if(COST[p.c])P.c=p.c;
   Object.keys(p.cleared||{}).forEach(d=>{P.cleared[d]=Math.max(P.cleared[d]||0,p.cleared[d]);});
   P.seen=p.seen||[];P.res=Object.assign({},p.res||{},P.res||{});P.tot=Math.max(P.tot,p.tot||0);P.good=Math.max(P.good,p.good||0);
   const typed=$('inCode').value.trim();
-  const go=()=>{if(x.g)startStage(x.g.d,x.g);else{renderMap();show('scrMap');}};
+  const go=()=>{if(x.g&&x.g.d!==FREE&&!FULL()){gate('locked',x.g.d);return}if(x.g)startStage(x.g.d,x.g);else{renderMap();show('scrMap');}};
   if(typed&&fmtCode(typed)!==P.code)loadByCode(typed).then(()=>go());else go();
 }
 /* 멈춤 창 */
@@ -1895,37 +1916,46 @@ let G=null;
 const START=6, PASS=8;
 /* 체험 모드: 인증번호가 없으면 '화재' 1종만 */
 const FREE='fire';
-/* KCL 허브 회원 통행증 (2026-12-25): 허브에 로그인한 회원이 허브에서 들어오면 24시간 7개 재난이 모두 열림. 랭킹·기록 이어하기는 인증번호만. */
-const KCL_HUB_API='https://script.google.com/macros/s/AKfycbyycom38BvEWaeRcOz2WRwT3oSCJwsUEj-vva5Dxr7zanve7BuAX6rs_luTf47sAx9Z/exec',KCL_MP='kcl_hub_member';
-function memberOK(){try{const x=JSON.parse(localStorage.getItem(KCL_MP)||'null');return !!(x&&x.u>Date.now());}catch(e){return false;}}
-(function(){
-  let pass='';
-  try{const u=new URL(location.href);pass=u.searchParams.get('kclpass')||'';if(pass){u.searchParams.delete('kclpass');history.replaceState(null,'',u.pathname+(u.searchParams.toString()?'?'+u.searchParams.toString():'')+u.hash);}}catch(e){}
-  if(!/^m1\.[0-9a-z]{6,12}\.[A-Za-z0-9_-]{32}$/.test(pass))return;
-  fetch(KCL_HUB_API,{method:'POST',body:JSON.stringify({action:'member_pass_check',pass})}).then(r=>r.json()).then(j=>{
-    if(!(j&&j.ok&&j.until))return;
-    try{localStorage.setItem(KCL_MP,JSON.stringify({u:Math.min(+j.until,Date.now()+864e5)}));}catch(e){}
-    try{if(!$('scrMap').hidden)renderMap();else if(!$('scrSetup').hidden&&$('startNote'))$('startNote').textContent='KCL 허브 회원 · 7개 재난 훈련이 모두 열려 있어요.';}catch(e){}
-  }).catch(()=>{});
-})();
+function memberOK(){try{const u=JSON.parse(localStorage.getItem('kcl_hub_member'))?.u;return Number.isSafeInteger(u)&&u>Date.now()&&u<=Date.now()+86400000}catch{return false}}
+function showHubStatus(){
+ const ok=memberOK();
+ $('hubHeroInfo').textContent=ok?'KCL 허브 회원 · 전체 이용 중':'KCL 허브 회원은 전체 무료 · 허브에 가입·로그인한 뒤 허브의 링크로 들어오세요';
+ $('hubHeroLink').hidden=ok; if(!ok&&!P.code&&G&&G.d!==FREE&&!$('scrPlay').hidden){stopMic();G=null;renderMap();show('scrMap')}
+ if(!$('scrMap').hidden)renderMap();
+ if(!$('scrSetup').hidden)renderSetup();
+}
+heroHubCheck.then(()=>{showHubStatus();if(memberOK())setTimeout(showHubStatus,JSON.parse(localStorage.getItem('kcl_hub_member')).u-Date.now()+50)});
+window.addEventListener('pageshow',showHubStatus);
+
+
+
+
+
+
+
+
+
+
+
+
 const FULL=()=>!!P.code||memberOK();
 function gate(kind,d){
   const g=$('gateSheet');
   const lockedList=ORDER.filter(k=>k!==FREE).map(k=>D[k].n).join(' · ');
   $('gateBody').innerHTML=kind==='trialEnd'
     ?`<div class="gicon">🎖️</div><div class="ptitle">화재 체험을 마쳤어요</div>
-      <div class="pinfo">인증번호를 발급받으시면 <b>${lockedList}</b>까지 <b>모든 유형의 재난 대응</b>을 준비할 수 있습니다.<br>랭킹 참여와 기록 이어하기도 함께 열립니다.<br>KCL 허브 회원은 허브에 로그인한 뒤 허브의 게임 링크로 들어오면 7개 훈련을 모두 할 수 있어요.</div>`
+<div class="pinfo">허브에 로그인한 뒤 게임 링크로 들어오면 ${lockedList} 훈련도 이용할 수 있어요.</div>`
     :`<div class="gicon">🔒</div><div class="ptitle">${d?D[d].n+' 훈련은 인증 후 열려요':'인증 후 열리는 훈련이에요'}</div>
-      <div class="pinfo">인증번호 없이 체험할 수 있는 훈련은 <b>화재</b> 1종입니다. 기관이나 개인으로 인증번호를 받거나, KCL 허브에 로그인한 뒤 허브의 게임 링크로 들어오면 7개 재난 훈련을 모두 할 수 있어요.</div>`;
+<div class="pinfo">화재 현장은 누구나 체험할 수 있습니다. 전체 훈련은 허브에서 무료로 이용하세요.</div>`;
   $('btnGateTry').textContent=kind==='trialEnd'?'결과 화면 보기':'화재 체험하기';
   $('btnGateTry').onclick=kind==='trialEnd'?closeGate:()=>{closeGate();startStage(FREE);};
   g.hidden=false;$('btnGateApply').focus();
 }
 function closeGate(){$('gateSheet').hidden=true;}
 function goApply(){
-  closeGate();G=null;renderSetup();show('scrSetup');
-  APPLY_OPEN.sp=true;$('spApply').innerHTML=applyBox('sp');bindApply('sp');
-  setTimeout(()=>{try{$('codeLabel').scrollIntoView({block:'start',behavior:'smooth'});$('spName').value?$('spOrg').focus({preventScroll:true}):$('spName').focus({preventScroll:true});}catch(e){}},120);
+ location.assign('https://kclhub.imweb.me/');
+
+
 }
 function chooseScenario(d){
   const pool=S.filter(s=>s.d===d);
@@ -2239,7 +2269,7 @@ const ERRMSG={
   email_mismatch:'두 이메일 주소가 서로 달라요. 다시 확인해 주세요.'
 };
 const ON_GAME_SITE=/github\.io$/.test(location.hostname);
-if(!ON_GAME_SITE)ERRMSG.network='이 창은 미리보기라 랭킹 서버에 연결되지 않아요. 랭킹과 인증번호 신청은 게임 주소 ktvwin-pixel.github.io/disaster-game 에서 열어 쓰세요.';
+if(!ON_GAME_SITE)ERRMSG.network='이 창은 미리보기라 랭킹 서버에 연결되지 않아요. 기존 랭킹은 게임 주소 ktvwin-pixel.github.io/disaster-game 에서 열어 쓰세요.';
 const errText=e=>ERRMSG[(e&&(e.code||e.error))]||ERRMSG.network;
 const fmtCode=c=>{const n=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return n.length===11&&n.startsWith('KCL')?`KCL-${n.slice(3,7)}-${n.slice(7)}`:String(c||'').trim().toUpperCase();};
 const maskCode=c=>fmtCode(c).replace(/-([A-Z0-9]{4})$/,'-****');
@@ -2255,32 +2285,32 @@ async function api(params){
   finally{if(t)clearTimeout(t);}
 }
 function keepRk(r){if(r&&r.rank){P.rk={rank:r.rank,count:r.count,total:r.total,passed:r.passed,goods:r.goods,gapUp:r.gapUp};save();}}
-function queueRun(rec){if(!P.code)return;P.pending=(P.pending||[]).concat([rec]).slice(-30);save();}
-function flushPending(){
-  if(flushing)return flushing;
-  flushing=(async()=>{
-    let last=null;
-    try{
-      while(P.code&&P.pending&&P.pending.length){
-        const res=await api(Object.assign({action:'submit',code:P.code},P.pending[0]));
-        if(!res.ok&&(res.error==='invalid'||res.error==='stopped'))throw {code:res.error};
-        P.pending.shift();save();
-        if(res.ok)last=res;
-      }
-    }finally{flushing=null;}
-    if(last)keepRk(last);
-    return last;
-  })();
-  return flushing;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const COSTUME_KEY={'민방위 대원':'lime','소방관':'fire','소방대원':'fire','경찰관':'police','경찰공무원':'police','공무원':'gov','일반인':'blue'};
 function applyProfile(res){
   const pf=res&&res.profile;
   if(!pf)return false;
-  if(pf.nick)P.name=pf.nick;
+
   const ck=COST[pf.costume]?pf.costume:COSTUME_KEY[pf.costume];
   if(ck)P.c=ck;
-  if(pf.g==='m'||pf.g==='f')P.g=pf.g;
+
   if(pf.stages){P.cleared={};ORDER.forEach(d=>{const v=Number(pf.stages[d])||0;if(v>=PASS)P.cleared[d]=v;});}
   P.good=Number(pf.goods)||0;P.tot=(Number(pf.runs)||0)*5;
   return true;
@@ -2288,7 +2318,7 @@ function applyProfile(res){
 async function registerCode(raw){
   const code=fmtCode(raw);
   if(code.replace(/[^A-Z0-9]/g,'').length<8)throw {code:'invalid'};
-  const res=await api({action:'verify',code,nick:P.name||'새내기'});
+  const res=await api({action:'verify',code});
   if(!res.ok)throw {code:res.error};
   P.code=code;keepRk(res);save();
   return res;
@@ -2306,31 +2336,31 @@ function gapTip(r){
   if(r.gapUp)return`다음 순위까지 ${r.gapUp}점 · 적정 답변 ${Math.ceil(r.gapUp/5)}개면 올라설 수 있어요.`;
   return'';
 }
-function joinCard(){
-  return`<div class="rankcard ghost"><div class="eyebrow">랭킹 참여</div><div class="line"><b>인증번호를 등록하면 내 순위가 보여요.</b></div><div class="tip">인증번호(KCL-로 시작)를 등록하면 훈련 점수가 랭킹에 반영됩니다. 번호가 없으면 랭킹 화면에서 바로 신청할 수 있어요.</div><button class="btn small" data-rank>인증번호 등록·신청</button></div>`;
-}
-function resultRank(pass,goods){
-  const box=$('resRank');if(!box)return;
-  if(!P.code){box.innerHTML=joinCard();return;}
-  box.innerHTML=`<div class="rankcard"><div class="eyebrow">내 랭킹</div><div class="line muted">순위를 확인하고 있어요…</div></div>`;
-  const prev=P.rk&&P.rk.rank;
-  flushPending().then(res=>{
-    if(!$('resRank'))return;
-    const r=res||P.rk;
-    if(!r||!r.rank){box.innerHTML=`<div class="rankcard"><div class="eyebrow">내 랭킹</div><div class="line">점수가 반영되었습니다.</div><button class="btn small" data-rank>전체 랭킹 보기</button></div>`;return;}
-    const gained=res?res.gained:0;
-    box.innerHTML=`<div class="rankcard"><div class="eyebrow">${pass?'관문 통과 · 내 랭킹':'내 랭킹'}</div>
-      <div class="rk">${r.rank}위 <small>/ ${r.count}명</small> ${moveHtml(res?res.prevRank:prev,r.rank)}</div>
-      <div class="line">총점 <b>${r.total}점</b>${gained>0?` <span class="move up">+${gained}</span>`:''}${!pass&&goods?` · 적정 답변 ${goods}개가 점수로 쌓였어요`:''}</div>
-      <div class="tip">${gapTip(r)}</div>
-      <button class="btn small" data-rank>전체 랭킹 보기</button></div>`;
-    renderBanner();
-  }).catch(e=>{
-    if(!$('resRank'))return;
-    const lost=e&&(e.code==='invalid'||e.code==='stopped');
-    box.innerHTML=`<div class="rankcard ghost"><div class="eyebrow">내 랭킹</div><div class="line">${errText(e)}</div><div class="tip">${lost?'인증번호를 다시 등록해 주세요.':'이번 점수는 기기에 보관했다가 다음에 연결되면 자동으로 올립니다.'}</div><button class="btn small" data-rank>랭킹 화면 열기</button></div>`;
-  });
-}
+function joinCard(){return `<div class="rankcard">연습 기록은 이 브라우저에서만 저장됩니다.</div>`} function resultRank(){if($("resRank"))$("resRank").innerHTML=joinCard()}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function medalRank(){
   const box=$('medalRank');if(!box)return;
   if(!P.code){box.innerHTML=joinCard();return;}
@@ -2339,10 +2369,10 @@ function medalRank(){
 }
 function renderBanner(){
   const b=$('rankBanner');if(!b)return;
-  if(!P.code){b.innerHTML=`<span class="rkn">TOP<small>RANKING</small></span><span class="rkt"><b>랭킹에 참여하세요</b>인증번호를 등록하면 훈련 점수로 순위를 겨룹니다.</span><span class="go" aria-hidden="true">›</span>`;return;}
+  if(!P.code){b.innerHTML='<span class="rkt">기존 훈련 순위 보기</span>';return;}
   const r=P.rk;
   b.innerHTML=r&&r.rank?`<span class="rkn">${r.rank}위<small>/ ${r.count}명</small></span><span class="rkt"><b>총점 ${r.total}점</b>${gapTip(r)||'전체 랭킹을 확인해 보세요.'}</span><span class="go" aria-hidden="true">›</span>`
-    :`<span class="rkn">-<small>RANKING</small></span><span class="rkt"><b>첫 훈련을 마치면 순위가 생겨요</b>관문을 하나 끝내면 랭킹에 이름이 올라갑니다.</span><span class="go" aria-hidden="true">›</span>`;
+    :`<span class="rkt">기존 훈련 순위 보기</span>`;
 }
 function openRank(){
   const cur=['scrSetup','scrMap','scrResult','scrMedal'].find(id=>!$(id).hidden);
@@ -2361,7 +2391,7 @@ function closeRank(){
 async function loadRank(){
   RK.loading=true;RK.err='';renderRank();
   try{
-    if(P.code&&P.pending&&P.pending.length){try{await flushPending();}catch(e){}}
+
     const res=await api(Object.assign({action:'rank',code:P.code||''},SCHOOL.key?{school:SCHOOL.key}:{}));
     if(!res.ok)throw {code:res.error};
     RK.top=res.top||[];RK.count=res.count||0;RK.meErr=res.meError||'';
@@ -2378,96 +2408,96 @@ function renderRank(force){
   if(force||sig!==RK.sig){RK.sig=sig;renderMe(meBox);}
   renderList(list);
 }
-/* 인증번호 신청서: 랭킹 화면(ap)과 첫 화면(sp)에서 함께 씀 */
-const APPLY_OPEN={ap:false,sp:false};
-const REGIONS=['서울특별시','부산광역시','대구광역시','인천광역시','광주광역시','대전광역시','울산광역시','세종특별자치시','경기도','강원특별자치도','충청북도','충청남도','전북특별자치도','전라남도','경상북도','경상남도','제주특별자치도'];
-function applyBox(px='ap'){
-  return `<div class="applybox">
-      <button class="linkbtn" id="${px}Toggle" type="button" style="align-self:flex-start;font-size:13px;color:var(--signal)">인증번호가 없나요? 지금 신청하기</button>
-      <form class="apform" id="${px}Form" novalidate ${APPLY_OPEN[px]?'':'hidden'}>
-        <div class="tip" id="${px}Mode">신청 방식을 확인하고 있어요…</div>
-        <div class="aptrue">인증번호는 <b>입력한 이메일로만</b> 보내 드립니다. 소속 · 지역 · 이메일은 <b>실제로 쓰는 내용</b>으로 적어 주세요.</div>
-        <label for="${px}Name">이름 · 별칭<input type="text" id="${px}Name" maxlength="20" autocomplete="name" value="${esc(P.name&&P.name!=='새내기'?P.name:'')}"></label>
-        <label for="${px}Org"><span>소속 <em>필수</em></span><input type="text" id="${px}Org" maxlength="30" autocomplete="organization" placeholder="예: OO시청 안전총괄과 · ㈜OO · OO초등학교"></label>
-        <div class="aprow">
-          <label for="${px}Region"><span>지역 <em>필수</em></span><select id="${px}Region"><option value="">시 · 도 선택</option>${REGIONS.map(r=>`<option>${r}</option>`).join('')}</select></label>
-          <label for="${px}Area"><span>시 · 군 · 구 <em>필수</em></span><input type="text" id="${px}Area" maxlength="20" placeholder="예: 유성구"></label>
-        </div>
-        <label for="${px}Email"><span>이메일 <em>필수</em></span><input type="email" id="${px}Email" maxlength="80" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
-        <label for="${px}Email2">이메일 다시 입력<input type="email" id="${px}Email2" maxlength="80" inputmode="email" autocomplete="off" placeholder="같은 주소를 한 번 더"></label>
-        <label class="agree" for="${px}Agree"><input type="checkbox" id="${px}Agree"><span>인증번호 발급과 안내를 위해 이름 · 소속 · 지역 · 이메일을 수집 · 이용하는 데 동의합니다. 랭킹에는 별칭만 표시됩니다. 만 14세 미만은 보호자 동의를 받은 뒤 신청하거나 선생님께 번호를 받으세요.</span></label>
-        <button class="btn" id="${px}Submit" type="submit">인증번호 이메일로 받기</button>
-      </form>
-      <div class="formmsg" id="${px}Msg" role="status"></div>
-    </div>`;
-}
-async function loadApplyMode(px='ap'){
-  const t=$(px+'Mode'),btn=$(px+'Submit');if(!t)return;
-  try{
-    const c=await api({action:'config'});
-    if(c.ok&&!c.open){t.textContent=ERRMSG.closed;btn.disabled=true;return;}
-    t.textContent=c.mode==='approve'?'운영자가 확인한 뒤 입력한 이메일로 인증번호를 보내 드립니다.':'신청하면 바로 인증번호가 만들어져 입력한 이메일로 보내 드립니다.';
-  }catch(e){t.textContent=errText(e);}
-}
-function bindApply(px='ap'){
-  const tg=$(px+'Toggle');if(!tg)return;
-  const form=$(px+'Form');
-  tg.onclick=()=>{APPLY_OPEN[px]=form.hidden;form.hidden=!APPLY_OPEN[px];if(APPLY_OPEN[px]){loadApplyMode(px);try{$(px+'Name').value?$(px+'Email').focus():$(px+'Name').focus();}catch(e){}}};
-  if(APPLY_OPEN[px])loadApplyMode(px);
-  form.onsubmit=async e=>{
-    e.preventDefault();
-    const msg=$(px+'Msg'),btn=$(px+'Submit');
-    const name=$(px+'Name').value.trim(),org=$(px+'Org').value.trim(),email=$(px+'Email').value.trim().toLowerCase();
-    const region=$(px+'Region').value,area=$(px+'Area').value.trim(),email2=$(px+'Email2').value.trim().toLowerCase();
-    const bad=(k,el)=>{msg.className='formmsg err';msg.textContent=ERRMSG[k];try{$(px+el).focus();}catch(e){}};
-    if(!name)return bad('need_name','Name');
-    if(org.length<2||/^(없음|무소속|test|테스트|asdf|qwer|ㅁ+|ㅇ+|\.+|-+)$/i.test(org))return bad('need_org','Org');
-    if(!region)return bad('need_region','Region');
-    if(area.length<2)return bad('need_region','Area');
-    if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email))return bad('bad_email','Email');
-    if(email!==email2)return bad('email_mismatch','Email2');
-    if(!$(px+'Agree').checked)return bad('need_agree');
-    btn.disabled=true;msg.className='formmsg';msg.textContent='신청을 보내고 있어요…';
-    try{
-      const res=await api(Object.assign({action:'apply',name,org,region,area,email,agree:'1'},SCHOOL.key?{s:SCHOOL.key}:{}));
-      if(!res.ok)throw {code:res.error};
-      if(res.status==='issued'){
-        APPLY_OPEN[px]=false;form.hidden=true;RK.meErr='';
-        if(px==='sp'&&(!P.name||P.name==='새내기')){P.name=name;$('inName').value=name;}
-        sfx('good');
-        const note=res.mailed===false?`인증번호를 만들었지만 메일 발송에 실패했어요. 잠시 뒤 같은 이메일로 다시 신청하면 같은 번호를 다시 보내 드립니다.`
-          :`<b>${esc(email)}</b>로 인증번호를 보냈어요. 메일에서 번호를 확인해 ${px==='sp'?'위 <b>인증번호</b> 칸에 넣고 <b>불러오기</b>':'아래 칸에 넣고 <b>등록</b>'}를 누르세요. 메일이 안 보이면 스팸함도 확인해 주세요.`;
-        msg.className='formmsg ok';msg.innerHTML=`<div class="notice ok">${note}</div>`;
-        if(px==='sp')try{$('inCode').focus();}catch(e){}else{RK.notice=note;renderRank(true);loadRank();}
-      }else if(res.status==='pending'){
-        APPLY_OPEN[px]=false;form.hidden=true;
-        msg.className='formmsg ok';msg.textContent=res.again?`이미 접수된 신청입니다. 운영자가 승인하면 ${email}로 인증번호를 보내 드립니다.`:`신청이 접수되었습니다. 운영자가 승인하면 ${email}로 인증번호를 보내 드립니다.`;
-      }else if(res.status==='already'){
-        APPLY_OPEN[px]=false;form.hidden=true;
-        msg.className='formmsg ok';msg.textContent=`이미 인증번호를 받은 이메일입니다. ${res.mailed?email+'로 번호를 다시 보내 드렸어요. 메일함을 확인한 뒤 위 칸에 입력하세요.':'운영자에게 번호를 문의하세요.'}`;
-      }
-    }catch(err){msg.className='formmsg err';msg.textContent=errText(err);btn.disabled=false;}
-  };
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function renderMe(meBox){
   if(!P.code||RK.meErr){
     meBox.innerHTML=`<div class="rankcard ghost">
       <div class="eyebrow">랭킹 참여 인증</div>
       <div class="line"><b>인증번호를 입력하세요.</b></div>
-      <div class="tip">인증번호는 1인 1개입니다. 등록하면 지금부터 마치는 관문 점수가 랭킹에 반영됩니다.${RK.meErr?`<br><span style="color:var(--bad)">${ERRMSG[RK.meErr]||''}</span>`:''}</div>
+      <div class="tip">기존 승인 번호로 이전 기록을 확인합니다.${RK.meErr?`<br><span style="color:var(--bad)">${ERRMSG[RK.meErr]||''}</span>`:''}</div>
       <form class="codeform" id="codeForm" novalidate>
         <input id="rkCode" placeholder="KCL-XXXX-XXXX" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(RK.meErr?fmtCode(P.code):'')}">
         <button class="btn" id="rkSubmit" type="submit">등록</button>
       </form>
       <div class="formmsg" id="rkMsg" role="status"></div>
-      ${applyBox('ap')}</div>`;
-    bindApply('ap');
+      <a class="linkbtn" href="https://kclhub.imweb.me/">KCL 허브 가입·로그인</a></div>`;
+
     $('codeForm').onsubmit=async e=>{
       e.preventDefault();
       const v=$('rkCode').value,msg=$('rkMsg'),btn=$('rkSubmit');
       if(!v.trim()){msg.className='formmsg err';msg.textContent='인증번호를 입력하세요.';return;}
       btn.disabled=true;msg.className='formmsg';msg.textContent='확인하고 있어요…';
-      try{const r0=await registerCode(v);applyProfile(r0);renderSetup();RK.meErr='';RK.notice='인증번호가 등록되었습니다. 이제 관문을 마칠 때마다 순위가 반영됩니다.';sfx('good');renderRank(true);loadRank();}
+      try{const r0=await registerCode(v);applyProfile(r0);renderSetup();RK.meErr='';RK.notice='인증번호가 등록되었습니다. 새 기록은 이 브라우저에만 저장됩니다.';sfx('good');renderRank(true);loadRank();}
       catch(err){msg.className='formmsg err';msg.textContent=errText(err);btn.disabled=false;}
     };
   }else{
@@ -2477,7 +2507,7 @@ function renderMe(meBox){
       <div class="eyebrow">${esc(P.name||'새내기')} ${rank()} · 내 랭킹</div>
       ${r&&r.rank?`<div class="rk">${r.rank}위 <small>/ ${r.count}명</small></div>
       <div class="line">총점 <b>${r.total}점</b> · 통과 관문 <span class="dots">${ORDER.map((_,i)=>`<i class="${i<(r.passed||0)?'on':''}"></i>`).join('')}</span> ${r.passed||0}/7 · 적정 답변 ${r.goods||0}개</div>
-      <div class="tip">${gapTip(r)}</div>`:`<div class="line">아직 기록이 없어요. 관문을 하나 마치면 랭킹에 이름이 올라갑니다.</div>`}
+      <div class="tip">${gapTip(r)}</div>`:`<div class="line">아직 기록이 없어요. 새 기록은 이 브라우저에만 저장됩니다.</div>`}
       <div class="tip">인증번호 ${maskCode(P.code)} <button class="linkbtn" id="rkChange" type="button">다른 번호로 변경</button></div></div>`;
     $('rkChange').onclick=()=>{P.code='';P.rk=null;P.pending=[];P.cleared={};P.tot=0;P.good=0;RK.me=null;RK.notice='';save();renderRank(true);renderBanner();};
   }
@@ -2602,7 +2632,7 @@ function finish(){
   const R=resil(G.rec,G.power);P.res=P.res||{};
   if(!P.res[d]||R.o>=P.res[d].o)P.res[d]=Object.assign({at:Date.now()},R);saveProgress();
   if(window.kclWeak)kclWeak.run(d);
-  queueRun({nick:P.name||'새내기',costume:P.c,g:P.g,stage:d,power:G.power,goods:counts.good,npc:G.s.npc.n,run:Date.now().toString(36)+Math.random().toString(36).slice(2,8)});
+
   $('scrResult').innerHTML=`
    <div class="eyebrow">${D[d].n} 현장 · ${esc(G.s.npc.n)}</div>
    <div style="margin:0 auto;width:110px">${me(pass?'good':'bad')}</div>
@@ -2689,11 +2719,11 @@ const ourWord=()=>SCHOOL.type&&SCHOOL.type!=='학교'?'우리 기관':'우리 �
     else{SCHOOL.key='';c.textContent='기관 전용 주소를 확인하지 못했어요. 일반 훈련으로 진행합니다.';c.hidden=false;}
   }).catch(()=>{});
 })();
-$('spApply').innerHTML=applyBox('sp');bindApply('sp');
+
 sndUI();
 document.body.insertAdjacentHTML('beforeend',`<div class="pausesheet" id="gateSheet" hidden role="dialog" aria-modal="true"><div class="pbox"><div id="gateBody"></div>
-  <button class="btn" id="btnGateApply" type="button">인증번호 받으러 가기</button><button class="btn ghost" id="btnGateTry" type="button">화재 체험하기</button>
-  <div class="pnote">인증 과정은 자동입니다. 소속 · 지역 · 이메일을 적으면 인증번호가 이메일로 바로 옵니다.</div></div></div>`);
+  <button class="btn" id="btnGateApply" type="button">KCL 허브 가입·로그인</button><button class="btn ghost" id="btnGateTry" type="button">화재 체험하기</button>
+  <div class="pnote">허브에 로그인한 뒤 게임 링크로 다시 들어오세요.</div></div></div>`);
 $('btnGateApply').onclick=goApply;
 $('btnTrialApply').onclick=goApply;
 $('gateSheet').onclick=e=>{if(e.target.id==='gateSheet')closeGate();};
@@ -2785,8 +2815,8 @@ const kclWeak=(()=>{
 const KCL_TOURS={
   setup:[
     {sel:'#preview',title:'재난소통 영웅 훈련소',text:'재난 현장에서 피해자·시민·기자에게 건넬 말을 직접 써 보는 훈련입니다.\n한 현장은 대화 5번 + 기자 질문 3번이에요.'},
-    {sel:'#inName',title:'1. 대원 정보',text:'이름(닉네임)과 복장을 고르세요. 복장은 현장에서 내 역할(시민·공무원·소방·경찰)을 정합니다.'},
-    {sel:'#inCode',title:'2. 인증번호 (없어도 됩니다)',text:'인증번호가 없으면 화재 현장만 체험할 수 있어요. 허브 회원으로 로그인해 들어오면 7개 재난이 모두 열립니다.'},
+    {sel:'#segCostume',title:'1. 대원 복장',text:'훈련에서 맡을 역할에 맞춰 복장을 고르세요.'},
+    {sel:'#hubHeroInfo',title:'2. 훈련 이용',text:'화재 현장은 누구나, 전체 훈련은 허브 회원이 이용합니다.'},
     {sel:'#btnStart',title:'3. 훈련 시작',text:'준비가 되면 누르세요. 진행 기록은 이 기기에 14일 동안 저장됩니다.'}
   ],
   map:[
